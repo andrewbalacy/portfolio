@@ -5,6 +5,8 @@ const TILE = "grid shrink-0 place-items-center overflow-hidden";
 
 const SIZES = {
   base: "size-11 rounded-[10px]",
+  /** Sits beside an entry in the experience list. */
+  small: "size-7.5 rounded-[7px]",
   /** Sits beside a project name inside a line of text. */
   inline: "size-5 rounded-[4.5px]",
 };
