@@ -1,3 +1,4 @@
+import Image from "next/image";
 import TextLink from "@/components/shared/TextLink";
 import ThemeToggle from "@/components/shared/ThemeToggle";
 import {
@@ -11,8 +12,18 @@ import {
 export default function Intro() {
   return (
     <header className="sm:pl-36">
-      <div className="flex items-center justify-between gap-4">
-        <h1 className="text-2xl font-semibold tracking-heading text-foreground">
+      <div className="flex items-center gap-4">
+        {/* Sits in the margin on wider screens, so the name keeps the column edge. */}
+        <Image
+          src="/profile/andrew-balacy.webp"
+          alt="Andrew Balacy"
+          width={56}
+          height={56}
+          unoptimized
+          loading="eager"
+          className="size-14 shrink-0 rounded-full ring-1 ring-subtle/70 sm:-ml-18"
+        />
+        <h1 className="mr-auto text-2xl font-semibold tracking-heading text-foreground">
           Andrew Balacy
         </h1>
         <ThemeToggle />
