@@ -43,10 +43,10 @@ export default function HeroActions() {
         {/* Primary CTAs */}
         <div className="flex flex-wrap items-center gap-5">
           <a
-            href="#slate"
+            href="#work"
             className="focus-ring inline-flex h-11 items-center rounded-full bg-foreground px-6 text-sm font-medium text-background transition-opacity duration-200 hover:opacity-85"
           >
-            Explore Slate
+            See My Work
           </a>
           <a
             href="/resume/Andrew_Balacy_Resume.pdf"

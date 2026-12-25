@@ -13,10 +13,10 @@ export default function OrthoIntakeTransition() {
       }`}
     >
       <p className="text-xl leading-snug text-muted sm:text-2xl">
-        Building Slate changed how I thought about information.
+        Working in a clinic changed how I thought about information.
       </p>
       <p className="mt-2 text-xl font-semibold leading-snug text-foreground sm:text-2xl">
-        Then I started looking beyond myself.
+        The history was there. The context was not.
       </p>
     </div>
   );
