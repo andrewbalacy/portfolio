@@ -27,7 +27,9 @@ The codebase should remain scalable, maintainable, and easy to extend as additio
 
 Every route is prerendered. `app/@modal/(.)work/[slug]` intercepts clicks from the homepage and shows the project in a dialog. A refresh, a shared link or a browser without JavaScript gets `app/work/[slug]` instead. Both render `ProjectDetail`.
 
-There are two client components. `ThemeToggle` switches between the dark default and the light theme, and a small script in the document head applies a saved choice before the first paint. `ProjectDialog` wraps the native `<dialog>`, which handles focus, Escape and the inert page behind it.
+There are three client components. `ThemeToggle` switches between the dark default and the light theme, and a small script in the document head applies a saved choice before the first paint. `ProjectDialog` wraps the native `<dialog>`, which handles focus, Escape and the inert page behind it. `ProjectHoverCard` shows a preview while its link is hovered or has keyboard focus. Touch skips it and opens the project.
+
+Project icons are SVG files at `public/projects/<slug>/icon.svg`, all drawn on a 100-unit square. The printr labs. monogram and the Slate wordmark are drawn in `ProjectIcon`.
 
 ---
 
@@ -43,7 +45,7 @@ app/
 
 components/
 ├── intro/
-├── projects/      List, icons, detail view and dialog
+├── projects/      List, icons, hover card, detail view and dialog
 ├── background/
 └── shared/
 

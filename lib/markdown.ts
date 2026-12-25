@@ -6,7 +6,7 @@ import {
   RESUME_HREF,
   SITE_URL,
 } from "./site";
-import { WORK, type WorkItem } from "./work";
+import { CURRENT_WORK, WORK, type WorkItem } from "./work";
 
 /**
  * Plain-text versions of the site, built from the same content the pages use.
@@ -65,7 +65,7 @@ export function portfolioMarkdown() {
   return `${join([
     "# Andrew Balacy",
     INTRO,
-    `Currently building ${link("printr labs.", PRINTR_LABS_HREF)}`,
+    `Currently building ${link(CURRENT_WORK.name, PRINTR_LABS_HREF)}`,
     CONTACT,
     "## Selected projects",
     ...WORK.map(projectSection),

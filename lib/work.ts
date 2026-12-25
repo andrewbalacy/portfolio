@@ -1,3 +1,5 @@
+import { PRINTR_LABS_HREF } from "./site";
+
 export type ProjectId =
   | "printr-labs"
   | "advisor-brief"
@@ -49,7 +51,7 @@ export const WORK: WorkItem[] = [
     tagline: "Digital experiences and business automation",
     stage: "Live",
     summary:
-      "A one-person digital agency for local service businesses. I founded it in December 2026 and run it with a team of AI agents.",
+      "A one-person digital agency for local service businesses, built on AI-assisted development and operational workflows. I founded it in December 2026.",
     screenshots: [
       {
         src: "/projects/printr-labs/home.webp",
@@ -103,7 +105,7 @@ export const WORK: WorkItem[] = [
       "Evervorn, FORME and STRIDE, the brands on its Work page, are fictional concepts.",
       "The code is private, so the pull request and test counts can’t be checked from outside.",
     ],
-    links: [{ label: "Website", href: "https://printrlabs.io" }],
+    links: [{ label: "Website", href: PRINTR_LABS_HREF }],
   },
   {
     slug: "advisor-brief",
@@ -290,6 +292,9 @@ return message.content[0].text`,
     ],
   },
 ];
+
+/** The project named under “Currently building”. */
+export const CURRENT_WORK = WORK[0];
 
 export function findWork(slug: string) {
   return WORK.find((item) => item.slug === slug);

@@ -1,3 +1,4 @@
+/** The one place the site’s address is set. See “Custom domain” in README.md. */
 export const SITE_URL = "https://abalacy.vercel.app";
 export const RESUME_HREF = "/resume/Andrew_Balacy_Resume.pdf";
 export const EMAIL_HREF = "mailto:abalacy@gmail.com";
