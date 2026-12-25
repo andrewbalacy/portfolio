@@ -3,7 +3,7 @@ import Intro from "@/components/intro/Intro";
 import ProjectList from "@/components/projects/ProjectList";
 import Footer from "@/components/shared/Footer";
 import Section from "@/components/shared/Section";
-import { CERTIFICATIONS, EDUCATION, EXPERIENCE } from "@/lib/background";
+import { EDUCATION, EXPERIENCE } from "@/lib/background";
 
 export default function Home() {
   return (
@@ -16,16 +16,8 @@ export default function Home() {
         <Section id="experience" title="Experience">
           <BackgroundList entries={EXPERIENCE} />
         </Section>
-        <Section id="education" title="Education">
+        <Section id="education" title="Education and certifications">
           <BackgroundList entries={EDUCATION} />
-        </Section>
-        <Section id="certifications" title="Certifications">
-          <p className="text-foreground">Anthropic, June 2026</p>
-          <ul className="mt-1 text-muted">
-            {CERTIFICATIONS.map((name) => (
-              <li key={name}>{name}</li>
-            ))}
-          </ul>
         </Section>
       </main>
       <Footer />

@@ -1,6 +1,6 @@
 export interface BackgroundEntry {
-  title: string;
   place: string;
+  role: string;
   period: string;
   detail?: string;
 }
@@ -8,48 +8,48 @@ export interface BackgroundEntry {
 /** Facts come from the approved resume. Newest first. */
 export const EXPERIENCE: BackgroundEntry[] = [
   {
-    title: "Founder",
     place: "printr labs.",
+    role: "Founder",
     period: "Dec 2026 – present",
     detail:
       "I run a one-person agency, from requirements and testing to production deploys and calls to local shops.",
   },
   {
-    title: "Medical Assistant",
     place: "Illinois Bone & Joint Institute",
+    role: "Medical Assistant",
     period: "Feb 2025 – present",
     detail:
       "In a walk-in orthopedic clinic, I manage provider queues of 35 to 40 encounters on a typical day. I have trained at least three medical assistants in Epic and clinic workflows, and I started a workflow assessment that led management to make some of the changes I recommended.",
   },
   {
-    title: "Rehabilitation Aide",
     place: "Athletico",
+    role: "Rehabilitation Aide",
     period: "Mar 2023 – Feb 2025",
   },
   {
-    title: "Direct Support Professional",
     place: "Clearbrook",
+    role: "Direct Support Professional",
     period: "Dec 2020 – Feb 2023",
   },
 ];
 
 export const EDUCATION: BackgroundEntry[] = [
   {
-    title: "M.S. Health Informatics",
     place: "University of Illinois Chicago",
+    role: "M.S. Health Informatics",
     period: "Expected May 2028",
     detail: "Part-time, Health Data Science concentration. GPA 4.0/4.0.",
   },
   {
-    title: "B.S. Kinesiology",
     place: "University of Illinois Chicago",
+    role: "B.S. Kinesiology",
     period: "Dec 2024",
   },
-];
-
-export const CERTIFICATIONS = [
-  "Claude Code in Action",
-  "AI Fluency: Framework & Foundations",
-  "Claude Code 101",
-  "Claude 101",
+  {
+    place: "Anthropic",
+    role: "Course certifications",
+    period: "Jun 2026",
+    detail:
+      "Claude Code in Action, AI Fluency: Framework & Foundations, Claude Code 101 and Claude 101.",
+  },
 ];

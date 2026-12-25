@@ -290,7 +290,7 @@ Accepted
 
 The homepage is one narrow column: a short introduction, five projects, experience and education. Section labels sit in the margin. Slate is no longer the centerpiece.
 
-Each project opens in a side panel that has its own URL. The full-screen hero, navigation bar, gradients, glow, film grain, glass and scroll reveals are gone.
+Each project opens in a side panel that has its own URL. Dark is the default theme, with a light theme one click away. The full-screen hero, navigation bar, gradients, glow, film grain, glass and scroll reveals are gone.
 
 **Reasoning**
 

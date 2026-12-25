@@ -25,7 +25,7 @@ The codebase should remain scalable, maintainable, and easy to extend as additio
 
 Every route is prerendered. `app/@modal/(.)work/[slug]` intercepts clicks from the homepage and shows the project in a dialog. A refresh, a shared link or a browser without JavaScript gets `app/work/[slug]` instead. Both render `ProjectDetail`.
 
-`ProjectDialog` is the only client component. It wraps the native `<dialog>`, which handles focus, Escape and the inert page behind it.
+There are two client components. `ThemeToggle` switches between the dark default and the light theme, and a small script in the document head applies a saved choice before the first paint. `ProjectDialog` wraps the native `<dialog>`, which handles focus, Escape and the inert page behind it.
 
 ---
 
@@ -48,6 +48,7 @@ components/
 lib/
 ├── work.ts        Project copy
 ├── background.ts  Experience, education and certifications
+├── theme.ts       Saved theme
 └── site.ts        Shared links
 ```
 
