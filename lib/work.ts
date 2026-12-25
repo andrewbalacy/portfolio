@@ -111,7 +111,7 @@ export const WORK: WorkItem[] = [
     tagline: "Claude API-powered meeting preparation",
     stage: "Prototype",
     summary:
-      "A small Python tool that turns a client profile into a pre-meeting brief and three follow-up questions.",
+      "A small Python tool that calls the Claude API to turn a client profile into a pre-meeting brief and three follow-up questions.",
     screenshots: [],
     problem:
       "Preparing for a client meeting means turning scattered profile details into a few useful talking points.",
@@ -132,9 +132,9 @@ return message.content[0].text`,
     stack: ["Python", "Anthropic API"],
     myPart: "I chose the use case, the profile fields and the prompts.",
     aiPart:
-      "Claude writes the brief and the questions each time the script runs.",
+      "Claude has two separate roles here. As a coding assistant, it helped me write the Python code. Inside the application, the Claude API generates the brief and the questions each time the script runs.",
     results: [
-      "A working feasibility test. I have not measured the quality of its output.",
+      "A feasibility experiment. I have not measured the quality of its output.",
     ],
     limits: [
       "It uses one made-up client profile.",
