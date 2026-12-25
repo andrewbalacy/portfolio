@@ -1,32 +1,38 @@
+export type ProjectId =
+  | "printr-labs"
+  | "advisor-brief"
+  | "orthointake"
+  | "glacier"
+  | "slate";
+
 export interface FlowStep {
   name: string;
   detail: string;
 }
 
-export type Exhibit =
-  | { kind: "flow"; label: string; steps: FlowStep[] }
-  | { kind: "code"; label: string; code: string }
-  | {
-      kind: "image";
-      label: string;
-      src: string;
-      alt: string;
-      width: number;
-      height: number;
-    };
+export interface Screenshot {
+  src: string;
+  alt: string;
+  caption: string;
+  height: number;
+}
+
+/** Every screenshot is captured at this width. */
+export const SCREENSHOT_WIDTH = 1264;
 
 export interface WorkItem {
-  slug: string;
+  slug: ProjectId;
   name: string;
-  field: string;
-  status: string;
+  tagline: string;
+  /** One or two words for the project list. */
+  stage: string;
   summary: string;
-  /** Two or three facts for the homepage. */
-  proof: string[];
-  exhibit: Exhibit;
+  screenshots: Screenshot[];
   problem: string;
   approach: string;
   architecture: string;
+  flow?: { label: string; steps: FlowStep[] };
+  code?: { label: string; source: string };
   stack: string[];
   myPart: string;
   aiPart: string;
@@ -35,22 +41,36 @@ export interface WorkItem {
   links: { label: string; href: string }[];
 }
 
-/** Homepage order. Every number here needs a source in the resume or the repo it describes. */
+/** Display order. Every number here needs a source in the resume or the repo it describes. */
 export const WORK: WorkItem[] = [
   {
     slug: "printr-labs",
     name: "printr labs.",
-    field: "Applied AI and business systems",
-    status: "Founder, since December 2026",
+    tagline: "Digital experiences and business automation",
+    stage: "Live",
     summary:
-      "A one-person digital agency for local service businesses. I run it with a team of AI agents and built the inquiry system behind it.",
-    proof: [
-      "Live inquiry pipeline, tested from form to inbox",
-      "37 merged pull requests and 243 passing automated tests",
-      "Early stage, with no client results to report yet",
+      "A one-person digital agency for local service businesses. I founded it in December 2026 and run it with a team of AI agents.",
+    screenshots: [
+      {
+        src: "/projects/printr-labs/home.webp",
+        alt: "printr labs. home page with the headline “Turn more inquiries into booked jobs.”",
+        caption: "The agency’s website.",
+        height: 800,
+      },
+      {
+        src: "/projects/printr-labs/evervorn.webp",
+        alt: "Concept page for Evervorn Heating & Cooling, labeled as an in-house concept for a fictional business.",
+        caption: "One of three concept projects. Evervorn is a fictional business, and its images are AI-generated.",
+        height: 800,
+      },
     ],
-    exhibit: {
-      kind: "flow",
+    problem:
+      "Local service businesses lose work when a request arrives while the owner is busy with a job.",
+    approach:
+      "I started with the agency’s own inquiries. The website form creates a CRM record, alerts the owner and confirms to the sender. Three concept projects then show how the same thinking fits a heating company, a barber shop and a gym.",
+    architecture:
+      "A Next.js site runs on Cloudflare. A Worker with a D1 database handles intake, and Apps Script writes to the CRM.",
+    flow: {
       label: "What happens to an inquiry",
       steps: [
         { name: "Website form", detail: "Next.js on Cloudflare" },
@@ -62,12 +82,6 @@ export const WORK: WorkItem[] = [
         },
       ],
     },
-    problem:
-      "Local service businesses lose work when a request arrives while the owner is busy with a job.",
-    approach:
-      "I started with the agency’s own inquiries. The website form creates a CRM record, alerts the owner and confirms to the sender. Three concept projects then show how the same thinking fits a heating company, a barber shop and a gym.",
-    architecture:
-      "A Next.js site runs on Cloudflare. A Worker with a D1 database handles intake, and Apps Script writes to the CRM.",
     stack: [
       "TypeScript",
       "Next.js",
@@ -94,18 +108,20 @@ export const WORK: WorkItem[] = [
   {
     slug: "advisor-brief",
     name: "Advisor Brief",
-    field: "Claude API integration",
-    status: "Prototype",
+    tagline: "Claude API-powered meeting preparation",
+    stage: "Prototype",
     summary:
       "A small Python tool that turns a client profile into a pre-meeting brief and three follow-up questions.",
-    proof: [
-      "Two focused Claude API calls, one per document",
-      "The full source is one short, public file",
-    ],
-    exhibit: {
-      kind: "code",
+    screenshots: [],
+    problem:
+      "Preparing for a client meeting means turning scattered profile details into a few useful talking points.",
+    approach:
+      "The script takes structured client details: age, risk tolerance, goals and portfolio value. One prompt asks for a short brief with talking points. A second asks for three questions the advisor should raise.",
+    architecture:
+      "One Python file makes two Claude API calls, one for the brief and one for the questions, and prints both.",
+    code: {
       label: "From advisor_brief.py",
-      code: `message = client.messages.create(
+      source: `message = client.messages.create(
     model="claude-sonnet-4-6",
     max_tokens=512,
     messages=[{"role": "user", "content": prompt}]
@@ -113,12 +129,6 @@ export const WORK: WorkItem[] = [
 
 return message.content[0].text`,
     },
-    problem:
-      "Preparing for a client meeting means turning scattered profile details into a few useful talking points.",
-    approach:
-      "The script takes structured client details: age, risk tolerance, goals and portfolio value. One prompt asks for a short brief with talking points. A second asks for three questions the advisor should raise.",
-    architecture:
-      "One Python file makes two Claude API calls, one for the brief and one for the questions, and prints both.",
     stack: ["Python", "Anthropic API"],
     myPart: "I chose the use case, the profile fields and the prompts.",
     aiPart:
@@ -138,23 +148,24 @@ return message.content[0].text`,
   {
     slug: "orthointake",
     name: "OrthoIntake",
-    field: "Health informatics and FHIR",
-    status: "Educational prototype, synthetic patients",
+    tagline: "FHIR-powered clinical intake prototype",
+    stage: "Prototype",
     summary:
-      "A pre-visit summary for a walk-in orthopedic clinic, modeled on the intake work I do as a medical assistant.",
-    proof: [
-      "Reads a live FHIR R4 API with synthetic patients",
-      "Flags orthopedic history with a scoring rule you can read",
-      "Educational only, not for clinical decisions",
+      "A pre-visit summary for a walk-in orthopedic clinic, modeled on the intake work I do as a medical assistant. It is an educational prototype with synthetic patients.",
+    screenshots: [
+      {
+        src: "/projects/orthointake/intake.webp",
+        alt: "Intake view for a synthetic patient. The briefing says allergy status is unknown because the chart holds no allergy information.",
+        caption: "The intake view for a synthetic patient. Missing allergy data reads as unknown.",
+        height: 800,
+      },
+      {
+        src: "/projects/orthointake/fhir-explorer.webp",
+        alt: "FHIR Explorer listing Patient, Condition, AllergyIntolerance and Encounter resources beside the values the app extracted.",
+        caption: "The FHIR Explorer shows the source records beside what the app took from them.",
+        height: 800,
+      },
     ],
-    exhibit: {
-      kind: "image",
-      label: "Intake briefing for a synthetic patient",
-      src: "/projects/orthointake/intake-briefing.png",
-      alt: "OrthoIntake showing a synthetic patient’s visit type, active conditions and a three-line pre-intake briefing. Patients with orthopedic history are tagged in the list.",
-      width: 1880,
-      height: 1085,
-    },
     problem:
       "Before an orthopedic visit, the useful history is in the chart but spread across many screens.",
     approach:
@@ -183,17 +194,25 @@ return message.content[0].text`,
   {
     slug: "glacier",
     name: "Glacier",
-    field: "Financial data engineering",
-    status: "In development, private code",
+    tagline: "Market intelligence and data infrastructure",
+    stage: "In development",
     summary:
-      "A data pipeline and dashboard for Bitcoin, Ethereum and Solana prices that also reports its own gaps and delays.",
-    proof: [
-      "720 days of gap-free daily prices for each of three assets",
-      "8 REST endpoints, with 58 passing API tests",
-      "98% to 100% test coverage of the core analytics modules",
+      "A data pipeline and dashboard for Bitcoin, Ethereum and Solana prices that also reports its own gaps and delays. The code is private for now.",
+    screenshots: [
+      {
+        src: "/projects/glacier/home.webp",
+        alt: "Glacier home page with the headline “See beyond price. Understand the market.”",
+        caption: "The home page. The site’s live data feed is not verified yet.",
+        height: 630,
+      },
     ],
-    exhibit: {
-      kind: "flow",
+    problem:
+      "Market dashboards rarely show how fresh or complete the data behind them is.",
+    approach:
+      "I treated the data as the product. The pipeline loads history, keeps it current and records its own gaps and delays, and the analytics sit on top of that.",
+    architecture:
+      "A FastAPI service collects public Kraken data into PostgreSQL. A Next.js site reads it through signed requests.",
+    flow: {
       label: "How a price reaches the dashboard",
       steps: [
         { name: "Public Kraken data", detail: "Polled every 60 seconds" },
@@ -203,12 +222,6 @@ return message.content[0].text`,
         { name: "Next.js dashboard", detail: "Reads through signed requests" },
       ],
     },
-    problem:
-      "Market dashboards rarely show how fresh or complete the data behind them is.",
-    approach:
-      "I treated the data as the product. The pipeline loads history, keeps it current and records its own gaps and delays, and the analytics sit on top of that.",
-    architecture:
-      "A FastAPI service collects public Kraken data into PostgreSQL. A Next.js site reads it through signed requests.",
     stack: ["Python", "FastAPI", "PostgreSQL", "Next.js", "TypeScript"],
     myPart: "I set the scope, the data rules and the release checks.",
     aiPart: "Built with Claude Code.",
@@ -218,7 +231,7 @@ return message.content[0].text`,
       "95th-percentile response time was under 350 ms on the seven endpoints benchmarked, measured locally.",
     ],
     limits: [
-      "It is still in development. I will link the site once its live data is verified.",
+      "It is still in development. I will link the site and the code once both are verified.",
       "The benchmarks come from my machine, not from production traffic.",
       "It does not trade or give investment advice.",
     ],
@@ -227,16 +240,25 @@ return message.content[0].text`,
   {
     slug: "slate",
     name: "Slate",
-    field: "Explainable rule-based planning",
-    status: "Working demo, sample data",
+    tagline: "Personal execution and planning system",
+    stage: "Demo",
     summary:
       "A daily planner that turns energy, workload and time limits into a plan and explains each decision.",
-    proof: [
-      "Fixed rules, so the same inputs give the same plan",
-      "Every plan lists the rules that shaped it",
+    screenshots: [
+      {
+        src: "/projects/slate/dashboard.webp",
+        alt: "Slate dashboard in demo mode, recommending Deep Work with energy at 9 and capacity high.",
+        caption: "The dashboard in demo mode, with sample data.",
+        height: 800,
+      },
     ],
-    exhibit: {
-      kind: "flow",
+    problem:
+      "Task lists track what to do but ignore how much energy is left to do it. After ten-hour clinic shifts, I had a long list and no clear place to start.",
+    approach:
+      "I first ran this as a prompt I pasted into ChatGPT every evening. The advice was useful and the copying was not, so I turned the routine into an app with explicit rules.",
+    architecture:
+      "A Next.js and TypeScript app keeps the rules separate from the interface. Energy, cognitive load, work, training and other limits go in. A short plan and the reasons for it come out.",
+    flow: {
       label: "The rules Slate listed for one sample day, and the plan they made",
       steps: [
         { name: "Energy 8 out of 10", detail: "High capacity unlocked" },
@@ -249,12 +271,6 @@ return message.content[0].text`,
         },
       ],
     },
-    problem:
-      "Task lists track what to do but ignore how much energy is left to do it. After ten-hour clinic shifts, I had a long list and no clear place to start.",
-    approach:
-      "I first ran this as a prompt I pasted into ChatGPT every evening. The advice was useful and the copying was not, so I turned the routine into an app with explicit rules.",
-    architecture:
-      "A Next.js and TypeScript app keeps the rules separate from the interface. Energy, cognitive load, work, training and other limits go in. A short plan and the reasons for it come out.",
     stack: ["React", "Next.js", "TypeScript", "Tailwind CSS"],
     myPart: "I designed the capacity model, the rules and the product direction.",
     aiPart:
@@ -274,3 +290,7 @@ return message.content[0].text`,
     ],
   },
 ];
+
+export function findWork(slug: string) {
+  return WORK.find((item) => item.slug === slug);
+}

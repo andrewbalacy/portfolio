@@ -19,11 +19,13 @@ The codebase should remain scalable, maintainable, and easy to extend as additio
 # High-Level Architecture
 
 ```
-/                 Hero, Work, How I work with AI, About
-/work/[slug]      One static case study per project
+/                 Introduction, projects, experience, education, certifications
+/work/[slug]      One project: a side panel from the homepage, a full page otherwise
 ```
 
-Every page is prerendered and built from Server Components. The site ships no client components of its own.
+Every route is prerendered. `app/@modal/(.)work/[slug]` intercepts clicks from the homepage and shows the project in a dialog. A refresh, a shared link or a browser without JavaScript gets `app/work/[slug]` instead. Both render `ProjectDetail`.
+
+`ProjectDialog` is the only client component. It wraps the native `<dialog>`, which handles focus, Escape and the inert page behind it.
 
 ---
 
@@ -34,19 +36,18 @@ app/
 ├── page.tsx
 ├── layout.tsx
 ├── globals.css
+├── @modal/(.)work/[slug]/page.tsx
 └── work/[slug]/page.tsx
 
 components/
-├── hero/
-├── work/          Homepage entries, exhibits and the case study layout
-├── approach/
-├── about/
-├── navigation/
+├── intro/
+├── projects/      List, icons, detail view and dialog
+├── background/
 └── shared/
 
 lib/
 ├── work.ts        Project copy
-├── background.ts  Experience, education and certificates
+├── background.ts  Experience, education and certifications
 └── site.ts        Shared links
 ```
 
@@ -125,12 +126,6 @@ Animation goals:
 - Consistent
 
 Every animation should feel natural.
-
----
-
-# Project Architecture
-
-Each project has one exhibit (a data flow, a code excerpt or a screenshot) and one case study. All five share the same layout, so adding a project means adding an entry to `lib/work.ts`.
 
 ---
 

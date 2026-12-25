@@ -280,7 +280,7 @@ Rather than building unrelated projects, each product should strengthen the same
 
 # Decision 011
 
-## Lead With Applied AI Work
+## A Compact Collection, Not a Landing Page
 
 **Status**
 
@@ -288,19 +288,19 @@ Accepted
 
 **Decision**
 
-The homepage presents five projects, led by printr labs., and gives each a case study page. Slate is no longer the centerpiece.
+The homepage is one narrow column: a short introduction, five projects, experience and education. Section labels sit in the margin. Slate is no longer the centerpiece.
 
-Gradients, glow, film grain, scroll snapping and scroll-triggered reveals are gone. Motion is limited to a short entrance in the hero.
+Each project opens in a side panel that has its own URL. The full-screen hero, navigation bar, gradients, glow, film grain, glass and scroll reveals are gone.
 
 **Reasoning**
 
-A recruiter should understand the work in about 30 seconds, then choose where to go deeper. Newer projects show more of what I do now than Slate does.
+A recruiter should understand the work in about 30 seconds, then choose where to go deeper. The panel keeps the list in place, and the URL means a single project can be shared.
 
-Every case study states what I did, what AI did and where the project falls short, because that is the question a technical reader asks first.
+Every project states what I did, what AI did and where it falls short, because a technical reader asks that first.
 
 **Tradeoff**
 
-The site is less cinematic than before. In return the content is visible without JavaScript, and the text meets WCAG AA contrast.
+The site is less cinematic than before. In return the projects are on or near the first screen, the content works without JavaScript, and the text meets WCAG AA contrast.
 
 ---
 

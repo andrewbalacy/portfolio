@@ -137,13 +137,13 @@ Avoid unnecessary visual noise or generic templates.
 
 ---
 
-# Featured Projects
+# Selected Projects
 
-The homepage presents five projects in this order: printr labs., Advisor Brief, OrthoIntake, Glacier and Slate.
+The homepage lists five projects in this order: printr labs., Advisor Brief, OrthoIntake, Glacier and Slate.
 
-Each has a case study at `/work/<slug>` that covers the problem, the approach, the architecture, my part, the AI's part, results, limits and links.
+Each opens in a side panel with its own address, `/work/<slug>`. The same address loads a full page on a direct visit. Both show the overview, screenshots, problem, approach, architecture, my part, the AI's part, results and limits.
 
-Project copy lives in `lib/work.ts`. Every number there needs a source in the resume or in the repository it describes.
+Project copy lives in `lib/work.ts`. Every number there needs a source in the resume or in the repository it describes. Link a demo or repository only after checking that a visitor can open it.
 
 ---
 

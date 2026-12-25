@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import Navigation from "@/components/navigation/Navigation";
-import Footer from "@/components/shared/Footer";
 import { SITE_URL } from "@/lib/site";
 
 const geistSans = Geist({
@@ -24,7 +22,7 @@ export const metadata: Metadata = {
     template: "%s | Andrew Balacy",
   },
   description:
-    "Health informatics graduate student, founder of printr labs. and applied AI builder with a background in patient care.",
+    "Founder, medical assistant and health informatics graduate student interested in applied AI.",
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -33,8 +31,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({
   children,
+  modal,
 }: Readonly<{
   children: React.ReactNode;
+  modal: React.ReactNode;
 }>) {
   return (
     <html
@@ -42,15 +42,8 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable}`}
     >
       <body className="min-h-dvh antialiased">
-        <a
-          href="#main"
-          className="sr-only z-[60] bg-foreground px-4 py-3 text-sm text-background focus:not-sr-only focus:fixed focus:left-4 focus:top-2"
-        >
-          Skip to content
-        </a>
-        <Navigation />
         {children}
-        <Footer />
+        {modal}
       </body>
     </html>
   );

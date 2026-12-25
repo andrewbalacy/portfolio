@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import CaseStudy from "@/components/work/CaseStudy";
-import { WORK } from "@/lib/work";
+import ProjectDetail from "@/components/projects/ProjectDetail";
+import { findWork, WORK } from "@/lib/work";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -13,13 +14,8 @@ export function generateStaticParams() {
   return WORK.map(({ slug }) => ({ slug }));
 }
 
-async function getItem(params: Props["params"]) {
-  const { slug } = await params;
-  return WORK.find((item) => item.slug === slug) ?? notFound();
-}
-
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const item = await getItem(params);
+  const item = findWork((await params).slug) ?? notFound();
   return {
     title: item.name,
     description: item.summary,
@@ -28,10 +24,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
+/** Reached by direct link, refresh or without JavaScript. */
 export default async function WorkPage({ params }: Props) {
+  const item = findWork((await params).slug) ?? notFound();
+
   return (
-    <main id="main">
-      <CaseStudy item={await getItem(params)} />
+    <main className="mx-auto max-w-2xl px-6 py-10 sm:px-10 sm:py-16">
+      <Link
+        href="/"
+        className="focus-ring mb-10 inline-block py-1.5 text-muted transition-colors hover:text-foreground"
+      >
+        Andrew Balacy
+      </Link>
+      <ProjectDetail item={item} titleId="project-title" />
     </main>
   );
 }
