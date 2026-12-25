@@ -63,7 +63,7 @@ Software Engineering
 AI + Healthcare Technology
 ```
 
-Slate represents the first major product born from that journey and serves as the centerpiece of the portfolio.
+Slate was the first product born from that journey. Newer work now leads the portfolio.
 
 ---
 
@@ -137,23 +137,13 @@ Avoid unnecessary visual noise or generic templates.
 
 ---
 
-# Featured Project
+# Selected Projects
 
-Slate is intentionally the centerpiece of the portfolio.
+The homepage lists five projects in this order: printr labs., Advisor Brief, OrthoIntake, Glacier and Slate.
 
-Rather than appearing as a simple project card, Slate receives a dedicated case study explaining:
+Each opens in a side panel with its own address, `/work/<slug>`. The same address loads a full page on a direct visit. Both show the overview, screenshots, problem, approach, architecture, my part, the AI's part, results and limits.
 
-- The problem
-- Why it was built
-- Design philosophy
-- System architecture
-- Technologies used
-- Engineering decisions
-- Challenges encountered
-- Lessons learned
-- Future roadmap
-
-The portfolio exists largely to tell Slate's story.
+Project copy lives in `lib/work.ts`. Every number there needs a source in the resume or in the repository it describes. Link a demo or repository only after checking that a visitor can open it.
 
 ---
 
@@ -182,6 +172,21 @@ git push
 ```
 
 GitHub serves as the permanent source of truth for the project.
+
+---
+
+# Custom Domain
+
+The site stays on Vercel. These steps use `balacy.dev` as the example.
+
+1. In the Vercel project, open **Settings > Domains**, choose **Add Existing** and enter `balacy.dev`. Accept the offer to add `www.balacy.dev`.
+2. At the domain registrar, add the DNS records Vercel shows: an A record for `balacy.dev` and a CNAME record for `www`. Copy the values from Vercel, because the CNAME is unique to this project.
+3. Back in **Domains**, wait until both show a valid configuration. Vercel issues the HTTPS certificate, which every `.dev` domain needs.
+4. **Edit** `www.balacy.dev` and set **Redirect to** `balacy.dev`, so there is one main address.
+5. In `lib/site.ts`, change `SITE_URL` to `https://balacy.dev`, then merge. Canonical URLs, social metadata, `index.md` and `llms.txt` all read that value.
+6. Check that the site loads at the new address and that `/llms.txt` lists it. Then set `abalacy.vercel.app` to redirect to `balacy.dev` the same way as step 4, if Vercel offers it.
+
+Change `SITE_URL` last, so the site never points to an address that does not work yet. Update the address on the resume and LinkedIn afterward.
 
 ---
 

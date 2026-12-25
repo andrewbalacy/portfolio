@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import Navigation from "@/components/navigation/Navigation";
+import { THEME_SCRIPT } from "@/lib/theme";
+import { SITE_URL } from "@/lib/site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -16,12 +17,13 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Andrew Balacy",
     template: "%s | Andrew Balacy",
   },
   description:
-    "Andrew Balacy builds software and AI workflows, informed by his work in healthcare.",
+    "Medical assistant and health informatics graduate student who builds software and explores applied AI.",
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -30,18 +32,24 @@ export const metadata: Metadata = {
 
 export default function RootLayout({
   children,
+  modal,
 }: Readonly<{
   children: React.ReactNode;
+  modal: React.ReactNode;
 }>) {
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable}`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body className="min-h-dvh antialiased">
-          <Navigation />
-          {children}
-        </body>
+        {children}
+        {modal}
+      </body>
     </html>
   );
 }

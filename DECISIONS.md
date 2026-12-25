@@ -34,7 +34,7 @@ Instead of telling visitors I care about product quality, the website should imm
 
 **Status**
 
-Accepted
+Superseded by Decision 011
 
 **Decision**
 
@@ -275,6 +275,32 @@ Career in Health Technology & AI
 **Reasoning**
 
 Rather than building unrelated projects, each product should strengthen the same story and demonstrate continuous growth.
+
+---
+
+# Decision 011
+
+## A Compact Collection, Not a Landing Page
+
+**Status**
+
+Accepted
+
+**Decision**
+
+The homepage is one narrow column: a short introduction, five projects, experience and education. Section labels sit in the margin. Slate is no longer the centerpiece.
+
+Each project opens in a side panel that has its own URL. Dark is the default theme, with a light theme one click away. The full-screen hero, navigation bar, gradients, glow, film grain, glass and scroll reveals are gone.
+
+**Reasoning**
+
+A recruiter should understand the work in about 30 seconds, then choose where to go deeper. The panel keeps the list in place, and the URL means a single project can be shared.
+
+Every project states what I did, what AI did and where it falls short, because a technical reader asks that first.
+
+**Tradeoff**
+
+The site is less cinematic than before. In return the projects are on or near the first screen, the content works without JavaScript, and the text meets WCAG AA contrast.
 
 ---
 

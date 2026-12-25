@@ -19,48 +19,17 @@ The codebase should remain scalable, maintainable, and easy to extend as additio
 # High-Level Architecture
 
 ```
-Portfolio
-
-├── Hero
-├── About
-├── Featured Project (Slate)
-├── Experience
-├── Skills
-├── Contact
-└── Shared Components
+/                 Introduction, projects, experience, education, certifications
+/work/[slug]      One project: a side panel from the homepage, a full page otherwise
+/index.md         The whole portfolio as Markdown
+/llms.txt         A short guide to it for AI systems
 ```
 
-The user experience should naturally guide visitors through the story:
+Every route is prerendered. `app/@modal/(.)work/[slug]` intercepts clicks from the homepage and shows the project in a dialog. A refresh, a shared link or a browser without JavaScript gets `app/work/[slug]` instead. Both render `ProjectDetail`.
 
-```
-Landing
+There are three client components. `ThemeToggle` switches between the dark default and the light theme, and a small script in the document head applies a saved choice before the first paint. `ProjectDialog` wraps the native `<dialog>`, which handles focus, Escape and the inert page behind it. `ProjectHoverCard` shows a preview while its link is hovered or has keyboard focus. Touch skips it and opens the project.
 
-↓
-
-Who I Am
-
-↓
-
-Why I Build
-
-↓
-
-Slate
-
-↓
-
-Experience
-
-↓
-
-Skills
-
-↓
-
-Contact
-```
-
-Rather than treating sections independently, the website should feel like one continuous product experience.
+Project icons are SVG files at `public/projects/<slug>/icon.svg`, all drawn on a 100-unit square. The printr labs. monogram and the Slate wordmark are drawn in `ProjectIcon`.
 
 ---
 
@@ -68,35 +37,27 @@ Rather than treating sections independently, the website should feel like one co
 
 ```
 app/
-│
 ├── page.tsx
 ├── layout.tsx
-└── globals.css
+├── globals.css
+├── @modal/(.)work/[slug]/page.tsx
+└── work/[slug]/page.tsx
 
 components/
-│
-├── hero/
-├── navigation/
-├── about/
-├── featured-project/
-├── experience/
-├── skills/
-├── contact/
-├── ui/
+├── intro/
+├── projects/      List, icons, hover card, detail view and dialog
+├── background/
 └── shared/
 
 lib/
-
-hooks/
-
-types/
-
-public/
+├── work.ts        Project copy
+├── background.ts  Experience, education and certifications
+├── markdown.ts    Builds index.md and llms.txt from the files above
+├── theme.ts       Saved theme
+└── site.ts        Shared links
 ```
 
-Each section should remain modular and self-contained.
-
-Avoid creating oversized files whenever possible.
+Content lives in `lib/` and layout in `components/`, so a fact changes in one place.
 
 ---
 
@@ -138,8 +99,6 @@ Core design characteristics:
 
 - Dark aesthetic
 - Large typography
-- Glass morphism
-- Soft gradients
 - Generous spacing
 - Minimal interface chrome
 - High contrast
@@ -173,34 +132,6 @@ Animation goals:
 - Consistent
 
 Every animation should feel natural.
-
----
-
-# Featured Project Architecture
-
-Slate is the centerpiece of the portfolio.
-
-Rather than displaying a simple project card, it should function as a complete product case study.
-
-Recommended structure:
-
-```
-Slate
-
-├── Overview
-├── Problem
-├── Why I Built It
-├── Solution
-├── Technologies
-├── Architecture
-├── Challenges
-├── Lessons Learned
-├── Future Roadmap
-├── Live Demo
-└── GitHub
-```
-
-This section should occupy significantly more visual weight than every other project.
 
 ---
 
