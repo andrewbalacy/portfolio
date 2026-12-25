@@ -1,62 +1,46 @@
+import Link from "next/link";
 import type { WorkItem } from "@/lib/work";
-
-const LINK =
-  "focus-ring inline-block py-1 text-sm text-foreground underline decoration-subtle underline-offset-4 transition-colors hover:decoration-foreground";
+import TextLink from "@/components/shared/TextLink";
+import WorkExhibit from "./WorkExhibit";
+import WorkLinks from "./WorkLinks";
 
 export default function WorkEntry({ item }: { item: WorkItem }) {
+  const href = `/work/${item.slug}`;
+
   return (
     <article
-      aria-labelledby={item.id}
-      className="grid gap-x-16 gap-y-6 border-t border-border py-10 md:grid-cols-[1fr_2fr] md:py-12"
+      aria-labelledby={item.slug}
+      className="grid gap-x-16 gap-y-10 border-t border-border py-14 md:grid-cols-2 md:py-20"
     >
       <div>
         <h3
-          id={item.id}
-          className="text-2xl font-semibold tracking-heading text-foreground"
+          id={item.slug}
+          className="text-3xl font-semibold tracking-heading text-foreground sm:text-4xl"
         >
-          {item.name}
+          <Link href={href} className="focus-ring hover:underline hover:decoration-1 hover:underline-offset-8">
+            {item.name}
+          </Link>
         </h3>
-        <p className="mt-2 text-sm text-muted">{item.status}</p>
-        {item.links.length > 0 && (
-          <p className="mt-4 flex gap-5">
-            {item.links.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${item.name} ${link.label.toLowerCase()}, opens in a new tab`}
-                className={LINK}
-              >
-                {link.label}
-              </a>
-            ))}
-          </p>
-        )}
-      </div>
-
-      <div className="max-w-2xl text-base leading-relaxed text-muted">
-        <p>{item.problem}</p>
-        <p className="mt-3 text-foreground">{item.built}</p>
-        <p className="mt-3">
-          <span className="text-foreground">Limits: </span>
-          {item.limits}
+        <p className="mt-2 text-muted">{item.field}</p>
+        <p className="mt-6 max-w-lg text-lg leading-relaxed text-foreground">
+          {item.summary}
         </p>
-        <details className="mt-5">
-          <summary className="focus-ring cursor-pointer py-1 text-sm text-foreground">
-            How it was built
-            <span className="sr-only">: {item.name}</span>
-          </summary>
-          <dl className="mt-3 grid gap-x-8 gap-y-1 text-sm leading-relaxed sm:grid-cols-[8rem_1fr] sm:gap-y-3">
-            {item.details.map(({ label, text }) => (
-              <div key={label} className="contents">
-                <dt className="text-foreground">{label}</dt>
-                <dd className="mb-3 sm:mb-0">{text}</dd>
-              </div>
-            ))}
-          </dl>
-        </details>
+        <ul className="mt-6 max-w-lg space-y-2 leading-relaxed text-muted">
+          {item.proof.map((fact) => (
+            <li key={fact}>{fact}</li>
+          ))}
+        </ul>
+        <div className="mt-6 flex flex-wrap gap-x-6">
+          <TextLink href={href} label={`Case study: ${item.name}`}>
+            Case study
+          </TextLink>
+          <WorkLinks item={item} />
+        </div>
       </div>
+      <WorkExhibit
+        exhibit={item.exhibit}
+        sizes="(min-width: 72rem) 31rem, (min-width: 48rem) 45vw, 90vw"
+      />
     </article>
   );
 }

@@ -63,7 +63,7 @@ Software Engineering
 AI + Healthcare Technology
 ```
 
-Slate represents the first major product born from that journey and serves as the centerpiece of the portfolio.
+Slate was the first product born from that journey. Newer work now leads the portfolio.
 
 ---
 
@@ -137,23 +137,13 @@ Avoid unnecessary visual noise or generic templates.
 
 ---
 
-# Featured Project
+# Featured Projects
 
-Slate is intentionally the centerpiece of the portfolio.
+The homepage presents five projects in this order: printr labs., Advisor Brief, OrthoIntake, Glacier and Slate.
 
-Rather than appearing as a simple project card, Slate receives a dedicated case study explaining:
+Each has a case study at `/work/<slug>` that covers the problem, the approach, the architecture, my part, the AI's part, results, limits and links.
 
-- The problem
-- Why it was built
-- Design philosophy
-- System architecture
-- Technologies used
-- Engineering decisions
-- Challenges encountered
-- Lessons learned
-- Future roadmap
-
-The portfolio exists largely to tell Slate's story.
+Project copy lives in `lib/work.ts`. Every number there needs a source in the resume or in the repository it describes.
 
 ---
 

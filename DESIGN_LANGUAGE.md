@@ -105,6 +105,8 @@ Glass is a supporting element.
 
 Not the main feature.
 
+The portfolio no longer uses it (see Decision 011).
+
 Use subtle blur.
 
 Minimal transparency.

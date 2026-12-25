@@ -34,7 +34,7 @@ Instead of telling visitors I care about product quality, the website should imm
 
 **Status**
 
-Accepted
+Superseded by Decision 011
 
 **Decision**
 
@@ -275,6 +275,32 @@ Career in Health Technology & AI
 **Reasoning**
 
 Rather than building unrelated projects, each product should strengthen the same story and demonstrate continuous growth.
+
+---
+
+# Decision 011
+
+## Lead With Applied AI Work
+
+**Status**
+
+Accepted
+
+**Decision**
+
+The homepage presents five projects, led by printr labs., and gives each a case study page. Slate is no longer the centerpiece.
+
+Gradients, glow, film grain, scroll snapping and scroll-triggered reveals are gone. Motion is limited to a short entrance in the hero.
+
+**Reasoning**
+
+A recruiter should understand the work in about 30 seconds, then choose where to go deeper. Newer projects show more of what I do now than Slate does.
+
+Every case study states what I did, what AI did and where the project falls short, because that is the question a technical reader asks first.
+
+**Tradeoff**
+
+The site is less cinematic than before. In return the content is visible without JavaScript, and the text meets WCAG AA contrast.
 
 ---
 

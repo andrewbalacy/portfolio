@@ -19,48 +19,11 @@ The codebase should remain scalable, maintainable, and easy to extend as additio
 # High-Level Architecture
 
 ```
-Portfolio
-
-├── Hero
-├── About
-├── Featured Project (Slate)
-├── Experience
-├── Skills
-├── Contact
-└── Shared Components
+/                 Hero, Work, How I work with AI, About
+/work/[slug]      One static case study per project
 ```
 
-The user experience should naturally guide visitors through the story:
-
-```
-Landing
-
-↓
-
-Who I Am
-
-↓
-
-Why I Build
-
-↓
-
-Slate
-
-↓
-
-Experience
-
-↓
-
-Skills
-
-↓
-
-Contact
-```
-
-Rather than treating sections independently, the website should feel like one continuous product experience.
+Every page is prerendered and built from Server Components. The site ships no client components of its own.
 
 ---
 
@@ -68,35 +31,26 @@ Rather than treating sections independently, the website should feel like one co
 
 ```
 app/
-│
 ├── page.tsx
 ├── layout.tsx
-└── globals.css
+├── globals.css
+└── work/[slug]/page.tsx
 
 components/
-│
 ├── hero/
-├── navigation/
+├── work/          Homepage entries, exhibits and the case study layout
+├── approach/
 ├── about/
-├── featured-project/
-├── experience/
-├── skills/
-├── contact/
-├── ui/
+├── navigation/
 └── shared/
 
 lib/
-
-hooks/
-
-types/
-
-public/
+├── work.ts        Project copy
+├── background.ts  Experience, education and certificates
+└── site.ts        Shared links
 ```
 
-Each section should remain modular and self-contained.
-
-Avoid creating oversized files whenever possible.
+Content lives in `lib/` and layout in `components/`, so a fact changes in one place.
 
 ---
 
@@ -138,8 +92,6 @@ Core design characteristics:
 
 - Dark aesthetic
 - Large typography
-- Glass morphism
-- Soft gradients
 - Generous spacing
 - Minimal interface chrome
 - High contrast
@@ -176,31 +128,9 @@ Every animation should feel natural.
 
 ---
 
-# Featured Project Architecture
+# Project Architecture
 
-Slate is the centerpiece of the portfolio.
-
-Rather than displaying a simple project card, it should function as a complete product case study.
-
-Recommended structure:
-
-```
-Slate
-
-├── Overview
-├── Problem
-├── Why I Built It
-├── Solution
-├── Technologies
-├── Architecture
-├── Challenges
-├── Lessons Learned
-├── Future Roadmap
-├── Live Demo
-└── GitHub
-```
-
-This section should occupy significantly more visual weight than every other project.
+Each project has one exhibit (a data flow, a code excerpt or a screenshot) and one case study. All five share the same layout, so adding a project means adding an entry to `lib/work.ts`.
 
 ---
 
