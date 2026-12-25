@@ -1,13 +1,7 @@
 import Image from "next/image";
 import TextLink from "@/components/shared/TextLink";
 import ThemeToggle from "@/components/shared/ThemeToggle";
-import {
-  EMAIL_HREF,
-  GITHUB_HREF,
-  LINKEDIN_HREF,
-  PRINTR_LABS_HREF,
-  RESUME_HREF,
-} from "@/lib/site";
+import { CONTACT_LINKS, INTRO, PRINTR_LABS_HREF } from "@/lib/site";
 
 export default function Intro() {
   return (
@@ -30,9 +24,7 @@ export default function Intro() {
       </div>
 
       <p className="mt-5 text-pretty leading-relaxed text-foreground">
-        I’m a medical assistant and graduate student in health informatics. I
-        enjoy building software, exploring applied AI, and solving problems
-        I’ve encountered firsthand.
+        {INTRO}
       </p>
       <p className="mt-4 flex items-center gap-2.5 text-muted">
         <span aria-hidden="true" className="size-1.5 rounded-full bg-foreground" />
@@ -43,12 +35,11 @@ export default function Intro() {
       </p>
 
       <p className="mt-6 flex flex-wrap gap-x-6">
-        <TextLink href={EMAIL_HREF}>Email</TextLink>
-        <TextLink href={GITHUB_HREF}>GitHub</TextLink>
-        <TextLink href={LINKEDIN_HREF}>LinkedIn</TextLink>
-        <TextLink href={RESUME_HREF} label="Resume, PDF">
-          Resume
-        </TextLink>
+        {CONTACT_LINKS.map(({ label, href }) => (
+          <TextLink key={label} href={href}>
+            {label}
+          </TextLink>
+        ))}
       </p>
     </header>
   );

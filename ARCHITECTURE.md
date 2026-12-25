@@ -21,6 +21,8 @@ The codebase should remain scalable, maintainable, and easy to extend as additio
 ```
 /                 Introduction, projects, experience, education, certifications
 /work/[slug]      One project: a side panel from the homepage, a full page otherwise
+/index.md         The whole portfolio as Markdown
+/llms.txt         A short guide to it for AI systems
 ```
 
 Every route is prerendered. `app/@modal/(.)work/[slug]` intercepts clicks from the homepage and shows the project in a dialog. A refresh, a shared link or a browser without JavaScript gets `app/work/[slug]` instead. Both render `ProjectDetail`.
@@ -48,6 +50,7 @@ components/
 lib/
 ├── work.ts        Project copy
 ├── background.ts  Experience, education and certifications
+├── markdown.ts    Builds index.md and llms.txt from the files above
 ├── theme.ts       Saved theme
 └── site.ts        Shared links
 ```
