@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     template: "%s | Andrew Balacy",
   },
   description:
-    "Software engineer building products at the intersection of healthcare and AI.",
+    "Andrew Balacy builds software and AI workflows, informed by his work in healthcare.",
   openGraph: {
     type: "website",
     locale: "en_US",

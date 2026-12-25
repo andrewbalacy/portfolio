@@ -7,8 +7,9 @@ import NavLink from "./NavLink";
 const NAV_LINKS = [
   { href: "#about", label: "About" },
   { href: "#perspective", label: "Perspective" },
-  { href: "#slate", label: "Slate" },
+  { href: "#work", label: "Work" },
   { href: "#orthointake", label: "OrthoIntake" },
+  { href: "#slate", label: "Slate" },
 ] as const;
 
 export default function Navigation() {
@@ -41,7 +42,9 @@ export default function Navigation() {
     <header className="fixed inset-x-0 top-0 z-50 animate-fade-down">
       <div
         className={`border-b transition-all duration-300 ease-out ${
-          scrolled
+          mobileOpen
+            ? "bg-background border-white/[0.07]"
+            : scrolled
             ? "bg-background/80 backdrop-blur-xl backdrop-saturate-150 border-white/[0.07]"
             : "bg-transparent backdrop-blur-none border-transparent"
         }`}

@@ -3,8 +3,7 @@
 import { useInView } from "@/hooks/useInView";
 
 const DEMO_URL = "https://ortho-intake.vercel.app/";
-// TODO: replace with OrthoIntake GitHub repo URL
-const SOURCE_URL = "https://github.com/andrewbalacy";
+const SOURCE_URL = "https://github.com/andrewbalacy/ortho-intake";
 
 const TECH_BADGES = [
   "FHIR R4",
@@ -12,8 +11,8 @@ const TECH_BADGES = [
   "React",
   "TypeScript",
   "Tailwind CSS",
-  "Clinical Decision Support",
-  "Healthcare Interoperability",
+  "Synthetic data",
+  "Educational prototype",
 ] as const;
 
 export default function OrthoIntakeHeader() {
@@ -27,7 +26,7 @@ export default function OrthoIntakeHeader() {
       }`}
     >
       <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-subtle">
-        FHIR-Powered Clinical Context Generator
+        FHIR-Powered Pre-Visit Summary
       </p>
 
       <h2 className="mt-3 text-3xl font-semibold tracking-heading text-foreground sm:text-4xl">
@@ -36,10 +35,10 @@ export default function OrthoIntakeHeader() {
 
       <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted">
         Working in orthopedics, I noticed that providers aren&apos;t missing
-        information — they&apos;re missing context. OrthoIntake aggregates FHIR
-        Patient, Encounter, Condition, Allergy, and Observation resources into a
-        concise, clinician-oriented intake summary, surfacing the most relevant
-        patient context before the visit begins.
+        information. They&apos;re missing context. OrthoIntake reads FHIR
+        Patient, Encounter, Condition, and AllergyIntolerance records and turns
+        them into a short intake summary. It is an educational prototype that
+        uses synthetic patients, not a tool for clinical decisions.
       </p>
 
       <div className="mt-6 flex flex-wrap gap-2">
