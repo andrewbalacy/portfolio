@@ -12,7 +12,7 @@ export const EXPERIENCE: BackgroundEntry[] = [
     role: "Founder",
     period: "Dec 2026 – present",
     detail:
-      "I run a one-person agency, from requirements and testing to production deploys and calls to local shops.",
+      "I run a one-person digital agency focused on helping local service businesses improve their digital presence and customer workflows. My responsibilities span requirements gathering, AI-assisted development, testing, deployment and business development.",
   },
   {
     place: "Illinois Bone & Joint Institute",
@@ -38,7 +38,7 @@ export const EDUCATION: BackgroundEntry[] = [
     place: "University of Illinois Chicago",
     role: "M.S. Health Informatics",
     period: "Expected May 2028",
-    detail: "Part-time, Health Data Science concentration. GPA 4.0/4.0.",
+    detail: "Health Data Science concentration. GPA 4.0/4.0.",
   },
   {
     place: "University of Illinois Chicago",
