@@ -35,6 +35,8 @@ Each dog is a sprite sheet at `public/companions/<id>.png`: five frames of 32 by
 
 The browser icons are in `public/`. `icon.svg` is the source, and the PNG, ICO and Apple touch icons are exports of it.
 
+Security headers are set in `next.config.ts`. The content security policy allows only the site's own origin, so any outside script, font, image or API has to be added there first.
+
 ---
 
 # Directory Structure
