@@ -1,14 +1,27 @@
-/** The rule above the mantra draws itself the way the mantra describes. */
+import Companion from "@/components/companions/Companion";
+import { COMPANIONS } from "@/lib/companions";
+import { SIGNATURE } from "@/lib/site";
+import ChicagoClock from "./ChicagoClock";
+
+/** The rule at the top draws itself the way the signature describes. */
 export default function Footer() {
   return (
-    <footer className="mt-24 sm:mt-32">
+    <footer className="mt-16 text-sm text-muted">
       <div aria-hidden="true" className="slow-rule h-px bg-subtle" />
-      <div className="flex flex-wrap justify-between gap-x-6 gap-y-2 pt-6 text-muted sm:pl-36">
-        <p>slowly, then all at once.</p>
+      <div className="mt-12 flex items-end gap-2">
+        <ChicagoClock />
+        <div className="flex">
+          {COMPANIONS.map(({ id, name }) => (
+            <Companion key={id} id={id} name={name} />
+          ))}
+        </div>
+      </div>
+      <div className="mt-3 flex items-center justify-between gap-6">
+        <p>{SIGNATURE}</p>
         {/* A generated text file, so a plain link rather than client navigation. */}
         <a
           href="/index.md"
-          className="focus-ring text-sm leading-6 transition-colors hover:text-foreground"
+          className="focus-ring py-1.5 underline decoration-subtle underline-offset-4 transition-colors hover:text-foreground"
         >
           index.md
         </a>

@@ -8,25 +8,24 @@ import { CURRENT_WORK } from "@/lib/work";
 
 export default function Intro() {
   return (
-    <header className="sm:pl-36">
+    <header>
       <div className="flex items-center gap-4">
-        {/* Sits in the margin on wider screens, so the name keeps the column edge. */}
         <Image
           src="/profile/andrew-balacy.webp"
           alt="Andrew Balacy"
-          width={56}
-          height={56}
+          width={48}
+          height={48}
           unoptimized
           loading="eager"
-          className="size-14 shrink-0 rounded-full ring-1 ring-subtle/70 sm:-ml-18"
+          className="size-12 shrink-0 rounded-full ring-1 ring-subtle/70"
         />
-        <h1 className="mr-auto text-2xl font-semibold tracking-heading text-foreground">
+        <h1 className="mr-auto text-name font-semibold tracking-heading text-foreground">
           Andrew Balacy
         </h1>
         <ThemeToggle />
       </div>
 
-      <p className="mt-5 text-pretty leading-relaxed text-foreground">
+      <p className="mt-5 text-pretty text-foreground">
         {INTRO}
       </p>
       {/* Anchors the hover card on narrow screens, where the name sits too far right. */}
@@ -57,7 +56,7 @@ export default function Intro() {
         </ProjectHoverCard>
       </p>
 
-      <p className="mt-6 flex flex-wrap gap-x-6">
+      <p className="mt-4 flex flex-wrap gap-x-6">
         {CONTACT_LINKS.map(({ label, href }) => (
           <TextLink key={label} href={href}>
             {label}

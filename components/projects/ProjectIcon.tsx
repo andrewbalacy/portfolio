@@ -4,7 +4,7 @@ import type { ProjectId } from "@/lib/work";
 const TILE = "grid shrink-0 place-items-center overflow-hidden";
 
 const SIZES = {
-  base: "size-11 rounded-[10px]",
+  base: "size-10 rounded-[9px]",
   /** Sits beside an entry in the experience list. */
   small: "size-7.5 rounded-[7px]",
   /** Sits beside a project name inside a line of text. */
@@ -45,8 +45,8 @@ export default function ProjectIcon({ id, size = "base" }: ProjectIconProps) {
         <Image
           src={`/projects/${id}/icon.svg`}
           alt=""
-          width={44}
-          height={44}
+          width={40}
+          height={40}
           unoptimized
           className={tile}
         />

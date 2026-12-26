@@ -10,8 +10,8 @@ export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function Home() {
   return (
-    <div className="container-portfolio pb-12 pt-16 sm:pt-24">
-      <main className="space-y-16 sm:space-y-20">
+    <div className="container-portfolio pb-12 pt-14 text-body sm:pt-20">
+      <main className="space-y-14 sm:space-y-16">
         <Intro />
         <Section id="projects" title="Selected projects">
           <ProjectList />

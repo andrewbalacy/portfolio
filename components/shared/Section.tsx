@@ -4,17 +4,14 @@ interface SectionProps {
   children: React.ReactNode;
 }
 
-/** Homepage section with its label in the margin on wider screens. */
+/** Homepage section with its label above the content at every width. */
 export default function Section({ id, title, children }: SectionProps) {
   return (
-    <section
-      aria-labelledby={id}
-      className="grid gap-y-5 sm:grid-cols-[9rem_minmax(0,1fr)]"
-    >
-      <h2 id={id} className="text-muted">
+    <section aria-labelledby={id}>
+      <h2 id={id} className="mb-5 text-sm font-medium text-muted">
         {title}
       </h2>
-      <div>{children}</div>
+      {children}
     </section>
   );
 }

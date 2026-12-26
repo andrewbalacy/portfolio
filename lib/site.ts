@@ -9,6 +9,9 @@ export const PRINTR_LABS_HREF = "https://printrlabs.io";
 export const INTRO =
   "I’m a medical assistant and graduate student in health informatics. I enjoy building software, exploring applied AI, and solving problems I’ve encountered firsthand.";
 
+export const LOCATION = "Chicago, USA";
+export const SIGNATURE = "slowly, then all at once.";
+
 /** Introduction links, in display order. */
 export const CONTACT_LINKS = [
   { label: "Email", href: EMAIL_HREF },
