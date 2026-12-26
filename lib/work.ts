@@ -199,12 +199,12 @@ return message.content[0].text`,
     tagline: "Market intelligence and data infrastructure",
     stage: "In development",
     summary:
-      "A data pipeline and dashboard for Bitcoin, Ethereum and Solana prices that also reports its own gaps and delays. The code is private for now.",
+      "A data pipeline and dashboard for Bitcoin, Ethereum and Solana prices that also reports its own gaps and delays.",
     screenshots: [
       {
         src: "/projects/glacier/home.webp",
         alt: "Glacier home page with the headline “See beyond price. Understand the market.”",
-        caption: "The home page. The site’s live data feed is not verified yet.",
+        caption: "The home page.",
         height: 630,
       },
     ],
@@ -233,11 +233,14 @@ return message.content[0].text`,
       "95th-percentile response time was under 350 ms on the seven endpoints benchmarked, measured locally.",
     ],
     limits: [
-      "It is still in development. I will link the site and the code once both are verified.",
+      "It is still in development.",
       "The benchmarks come from my machine, not from production traffic.",
       "It does not trade or give investment advice.",
     ],
-    links: [],
+    links: [
+      { label: "Demo", href: "https://glacier-markets.vercel.app/" },
+      { label: "Source", href: "https://github.com/andrewbalacy/glacier" },
+    ],
   },
   {
     slug: "slate",
