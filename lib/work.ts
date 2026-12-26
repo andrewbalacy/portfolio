@@ -36,7 +36,8 @@ export interface WorkItem {
   flow?: { label: string; steps: FlowStep[] };
   code?: { label: string; source: string };
   stack: string[];
-  myPart: string;
+  /** One entry per paragraph. */
+  myPart: string[];
   aiPart: string;
   results: string[];
   limits: string[];
@@ -91,8 +92,9 @@ export const WORK: WorkItem[] = [
       "D1",
       "Apps Script",
     ],
-    myPart:
+    myPart: [
       "I set the requirements, run acceptance tests, approve every merge and deploy to production myself. I also define each agent’s role and what it can reach.",
+    ],
     aiPart:
       "Claude Code writes most of the code. Claude, ChatGPT and Grok agents have separate roles and written handoffs. Nothing is sent, spent or deployed without my approval.",
     results: [
@@ -132,7 +134,9 @@ export const WORK: WorkItem[] = [
 return message.content[0].text`,
     },
     stack: ["Python", "Anthropic API"],
-    myPart: "I chose the use case, the profile fields and the prompts.",
+    myPart: [
+      "I chose the use case, the profile fields and the prompts.",
+    ],
     aiPart:
       "Claude has two separate roles here. As a coding assistant, it helped me write the Python code. Inside the application, the Claude API generates the brief and the questions each time the script runs.",
     results: [
@@ -175,8 +179,9 @@ return message.content[0].text`,
     architecture:
       "Next.js server components read Patient, Encounter, Condition and AllergyIntolerance records from the public SMART Health IT sandbox. Relevance is a list of weighted terms: a fracture counts for 3, arthritis for 2 and a mention of a knee for 1.",
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "FHIR R4"],
-    myPart:
+    myPart: [
       "I defined the intake workflow from my clinic work and decided what the summary should show.",
+    ],
     aiPart: "Built with Claude Code.",
     results: [
       "Missing allergy data is never shown as “no known allergies”. A documented negative, an empty record and a failed request each read differently.",
@@ -225,7 +230,10 @@ return message.content[0].text`,
       ],
     },
     stack: ["Python", "FastAPI", "PostgreSQL", "Next.js", "TypeScript"],
-    myPart: "I set the scope, the data rules and the release checks.",
+    myPart: [
+      "Drawing on my experience with digital asset markets, I defined Glacier’s analytical scope to consolidate market context, support and resistance, momentum, volatility and liquidity into a single terminal.",
+      "I wanted to understand how financial data is collected, processed and validated beneath the interface. I directed development with Claude Code, requested historical data coverage checks, and reviewed the terminal for inaccurate data and potentially misleading visualizations. I prioritized data integrity and responsible presentation because misleading market data can influence real financial decisions.",
+    ],
     aiPart: "Built with Claude Code.",
     results: [
       "A local run loaded 720 days of daily prices for each of three assets with no gaps, and repeat runs created no duplicates.",
@@ -277,7 +285,9 @@ return message.content[0].text`,
       ],
     },
     stack: ["React", "Next.js", "TypeScript", "Tailwind CSS"],
-    myPart: "I designed the capacity model, the rules and the product direction.",
+    myPart: [
+      "I designed the capacity model, the rules and the product direction.",
+    ],
     aiPart:
       "Built with Claude Code. The recommendations themselves come from fixed rules, not an AI model.",
     results: [

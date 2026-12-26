@@ -91,7 +91,9 @@ export default function ProjectDetail({ item, titleId }: ProjectDetailProps) {
           {item.flow && <ProjectFlow {...item.flow} />}
         </Row>
         <Row label="My part">
-          <p>{item.myPart}</p>
+          {item.myPart.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
         </Row>
         <Row label="AI’s part">
           <p>{item.aiPart}</p>
