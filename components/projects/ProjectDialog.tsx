@@ -32,14 +32,14 @@ export default function ProjectDialog({ titleId, children }: ProjectDialogProps)
       onClick={(event) => {
         if (event.target === event.currentTarget) close();
       }}
-      className="project-dialog fixed inset-0 m-auto h-fit max-h-modal w-[calc(100%-2rem)] max-w-modal overflow-y-auto overscroll-contain rounded-2xl border border-border bg-background text-foreground"
+      className="project-dialog fixed inset-0 m-auto h-fit max-h-modal w-[calc(100%-2rem)] max-w-modal overflow-y-auto overscroll-contain rounded-2xl border border-border bg-surface text-foreground"
     >
       {/* Zero-height sticky row, so Close stays in reach without covering a line. */}
       <div className="sticky top-6 z-10 flex h-0 justify-end pr-4 sm:pr-8">
         <button
           type="button"
           onClick={close}
-          className="focus-ring h-10 rounded-full border border-border bg-background px-4 text-sm text-foreground transition-colors hover:border-foreground"
+          className="focus-ring h-10 rounded-full border border-border bg-surface px-4 text-sm text-foreground transition-colors hover:border-foreground"
         >
           Close
         </button>
