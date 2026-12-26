@@ -11,6 +11,8 @@
   /* --- Semantic colors --- */
   --color-background: #080808;
   --color-surface: #111111;
+  /* Behind logos that have no background of their own */
+  --color-tile: #202020;
 
   --color-foreground: #efefef;
   --color-muted: #a3a3a3;
@@ -45,6 +47,7 @@ html[data-theme="light"] {
 
   --color-background: #fbfbfb;
   --color-surface: #f1f1f1;
+  --color-tile: #ebebeb;
   --color-foreground: #161616;
   --color-muted: #5a5a5a;
   --color-subtle: #8c8c8c;
