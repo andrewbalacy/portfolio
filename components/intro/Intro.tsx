@@ -3,8 +3,9 @@ import ProjectHoverCard from "@/components/projects/ProjectHoverCard";
 import ProjectIcon from "@/components/projects/ProjectIcon";
 import TextLink from "@/components/shared/TextLink";
 import ThemeToggle from "@/components/shared/ThemeToggle";
-import { CONTACT_LINKS, INTRO, PRINTR_LABS_HREF } from "@/lib/site";
+import { INTRO, PRINTR_LABS_HREF } from "@/lib/site";
 import { CURRENT_WORK } from "@/lib/work";
+import ContactLinks from "./ContactLinks";
 
 export default function Intro() {
   return (
@@ -19,25 +20,30 @@ export default function Intro() {
           loading="eager"
           className="size-12 shrink-0 rounded-full ring-1 ring-subtle/70"
         />
-        <h1 className="mr-auto text-name font-semibold tracking-heading text-foreground">
-          Andrew Balacy
-        </h1>
+        <div className="mr-auto">
+          <h1 className="text-name font-semibold tracking-heading text-foreground">
+            Andrew Balacy
+          </h1>
+          <ContactLinks />
+        </div>
         <ThemeToggle />
       </div>
 
       <p className="mt-5 text-pretty text-foreground">
         {INTRO}
       </p>
-      {/* Anchors the hover card on narrow screens, where the name sits too far right. */}
-      <p className="relative mt-4 flex items-center gap-2.5 text-muted">
-        <span aria-hidden="true" className="size-1.5 rounded-full bg-active" />
-        <span>Currently building</span>
+      <div className="mt-5">
         <ProjectHoverCard
           href={`/work/${CURRENT_WORK.slug}`}
           label={
             <>
-              <ProjectIcon id={CURRENT_WORK.slug} size="inline" />
-              {CURRENT_WORK.name}
+              <span aria-hidden="true" className="size-1.5 rounded-full bg-active" />
+              <span>
+                Currently building{" "}
+                <span className="font-medium underline decoration-status-foreground/50 underline-offset-4">
+                  {CURRENT_WORK.name}
+                </span>
+              </span>
             </>
           }
         >
@@ -54,15 +60,7 @@ export default function Intro() {
             </TextLink>
           </span>
         </ProjectHoverCard>
-      </p>
-
-      <p className="mt-4 flex flex-wrap gap-x-6">
-        {CONTACT_LINKS.map(({ label, href }) => (
-          <TextLink key={label} href={href}>
-            {label}
-          </TextLink>
-        ))}
-      </p>
+      </div>
     </header>
   );
 }

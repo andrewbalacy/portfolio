@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Tooltip from "@/components/shared/Tooltip";
 import type { CompanionId } from "@/lib/companions";
 
 /** Matches the play animations in styles/companions.css. */
@@ -36,12 +37,7 @@ export default function Companion({ id, name }: CompanionProps) {
       className={`companion companion-${id} focus-ring group relative cursor-pointer`}
     >
       <span aria-hidden="true" className="companion-sprite block" />
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-1.5 -translate-x-1/2 rounded-md border border-border bg-surface px-2 py-0.5 text-xs text-foreground opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 group-data-playing:opacity-100"
-      >
-        {name}
-      </span>
+      <Tooltip className="bottom-full mb-1.5 group-data-playing:opacity-100">{name}</Tooltip>
     </button>
   );
 }

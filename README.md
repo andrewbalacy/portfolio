@@ -177,16 +177,13 @@ GitHub serves as the permanent source of truth for the project.
 
 # Custom Domain
 
-The site stays on Vercel. These steps use `balacy.dev` as the example.
+The site is hosted on Vercel at `https://abalacy.dev`. DNS is managed at Cloudflare.
 
-1. In the Vercel project, open **Settings > Domains**, choose **Add Existing** and enter `balacy.dev`. Accept the offer to add `www.balacy.dev`.
-2. At the domain registrar, add the DNS records Vercel shows: an A record for `balacy.dev` and a CNAME record for `www`. Copy the values from Vercel, because the CNAME is unique to this project.
-3. Back in **Domains**, wait until both show a valid configuration. Vercel issues the HTTPS certificate, which every `.dev` domain needs.
-4. **Edit** `www.balacy.dev` and set **Redirect to** `balacy.dev`, so there is one main address.
-5. In `lib/site.ts`, change `SITE_URL` to `https://balacy.dev`, then merge. Canonical URLs, social metadata, `index.md` and `llms.txt` all read that value.
-6. Check that the site loads at the new address and that `/llms.txt` lists it. Then set `abalacy.vercel.app` to redirect to `balacy.dev` the same way as step 4, if Vercel offers it.
+- `abalacy.dev` is the main address and serves production.
+- `www.abalacy.dev` redirects to it. Both are set in the Vercel project under **Settings > Domains**.
+- `SITE_URL` in `lib/site.ts` sets the address in the code. Canonical URLs, social metadata, `index.md` and `llms.txt` all read that value.
 
-Change `SITE_URL` last, so the site never points to an address that does not work yet. Update the address on the resume and LinkedIn afterward.
+To move to another domain, connect it in Vercel and check that it loads before changing `SITE_URL`.
 
 ---
 
