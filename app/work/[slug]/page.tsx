@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, ResolvingMetadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ProjectDetail from "@/components/projects/ProjectDetail";
@@ -15,13 +15,18 @@ export function generateStaticParams() {
   return WORK.map(({ slug }) => ({ slug }));
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata(
+  { params }: Props,
+  parent: ResolvingMetadata,
+): Promise<Metadata> {
   const item = findWork((await params).slug) ?? notFound();
+  // Setting openGraph here replaces the site's, so its preview image is passed on.
+  const images = (await parent).openGraph?.images;
   return {
     title: item.name,
     description: item.summary,
     alternates: { canonical: `/work/${item.slug}` },
-    openGraph: { title: item.name, description: item.summary },
+    openGraph: { title: item.name, description: item.summary, images },
   };
 }
 
