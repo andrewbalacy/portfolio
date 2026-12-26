@@ -20,7 +20,7 @@ The codebase should remain scalable, maintainable, and easy to extend as additio
 
 ```
 /                 Introduction, projects, experience, education, certifications
-/work/[slug]      One project: a side panel from the homepage, a full page otherwise
+/work/[slug]      One project: a centered modal from the homepage, a full page otherwise
 /index.md         The whole portfolio as Markdown
 /llms.txt         A short guide to it for AI systems
 ```

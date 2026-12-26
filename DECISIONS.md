@@ -310,11 +310,13 @@ The site is less cinematic than before. In return the projects are on or near th
 
 **Status**
 
-Accepted. Replaces the margin labels in Decision 011.
+Accepted. Replaces the margin labels and the side panel in Decision 011.
 
 **Decision**
 
 The homepage is a 600px column with every section label above its content, on desktop and mobile. Body text is 15px and secondary text is 14px. The footer has a Chicago clock and two pixel-art dogs, Bruno and Jasmine, who react to hover, focus and taps.
+
+Projects open in a centered modal, at most 740px wide and 85% of the screen height, instead of a side panel. Each project keeps its own URL.
 
 **Reasoning**
 

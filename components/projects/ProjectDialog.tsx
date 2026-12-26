@@ -9,7 +9,7 @@ interface ProjectDialogProps {
 }
 
 /**
- * Side panel for a project opened from the homepage. The native dialog handles
+ * Centered modal for a project opened from the homepage. The native dialog handles
  * focus, Escape and the inert page behind it. Closing goes back in history, so
  * the Back button and the close button do the same thing.
  */
@@ -32,7 +32,7 @@ export default function ProjectDialog({ titleId, children }: ProjectDialogProps)
       onClick={(event) => {
         if (event.target === event.currentTarget) close();
       }}
-      className="project-dialog fixed inset-y-0 left-auto right-0 m-0 h-dvh max-h-none w-full max-w-2xl overflow-y-auto overscroll-contain bg-background text-foreground sm:border-l sm:border-border"
+      className="project-dialog fixed inset-0 m-auto h-fit max-h-modal w-[calc(100%-2rem)] max-w-modal overflow-y-auto overscroll-contain rounded-2xl border border-border bg-background text-foreground"
     >
       {/* Zero-height sticky row, so Close stays in reach without covering a line. */}
       <div className="sticky top-6 z-10 flex h-0 justify-end pr-4 sm:pr-8">
