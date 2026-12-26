@@ -304,6 +304,30 @@ The site is less cinematic than before. In return the projects are on or near th
 
 ---
 
+# Decision 012
+
+## One Column, With Bruno and Jasmine
+
+**Status**
+
+Accepted. Replaces the margin labels and the side panel in Decision 011.
+
+**Decision**
+
+The homepage is a 600px column with every section label above its content, on desktop and mobile. Body text is 15px and secondary text is 14px. The footer has a Chicago clock and two pixel-art dogs, Bruno and Jasmine, who react to hover, focus and taps.
+
+Projects open in a centered modal, at most 740px wide and 85% of the screen height, instead of a side panel. Each project keeps its own URL.
+
+**Reasoning**
+
+One reading order at every width is easier to scan. The site should also feel like mine, not like a job application, and my dogs do that better than another effect would.
+
+**Tradeoff**
+
+The dogs are decoration, which this project usually avoids. They stay in the footer, use plain CSS with no library, weigh under 2 KB together and hold still for visitors who prefer reduced motion.
+
+---
+
 # Future Decisions
 
 As the portfolio evolves, significant architectural or product decisions should be recorded here.

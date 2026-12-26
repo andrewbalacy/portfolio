@@ -20,16 +20,20 @@ The codebase should remain scalable, maintainable, and easy to extend as additio
 
 ```
 /                 Introduction, projects, experience, education, certifications
-/work/[slug]      One project: a side panel from the homepage, a full page otherwise
+/work/[slug]      One project: a centered modal from the homepage, a full page otherwise
 /index.md         The whole portfolio as Markdown
 /llms.txt         A short guide to it for AI systems
 ```
 
 Every route is prerendered. `app/@modal/(.)work/[slug]` intercepts clicks from the homepage and shows the project in a dialog. A refresh, a shared link or a browser without JavaScript gets `app/work/[slug]` instead. Both render `ProjectDetail`.
 
-There are three client components. `ThemeToggle` switches between the dark default and the light theme, and a small script in the document head applies a saved choice before the first paint. `ProjectDialog` wraps the native `<dialog>`, which handles focus, Escape and the inert page behind it. `ProjectHoverCard` shows a preview while its link is hovered or has keyboard focus. Touch skips it and opens the project.
+There are five client components. `ThemeToggle` switches between the dark default and the light theme, and a small script in the document head applies a saved choice before the first paint. `ProjectDialog` wraps the native `<dialog>`, which handles focus, Escape and the inert page behind it. `ProjectHoverCard` shows a preview while its link is hovered or has keyboard focus. Touch skips it and opens the project. `ChicagoClock` shows the time in the footer once the browser takes over, because the page itself is static. `Companion` is one of the two footer dogs.
 
 Project icons are SVG files at `public/projects/<slug>/icon.svg`, all drawn on a 100-unit square. The printr labs. monogram and the Slate wordmark are drawn in `ProjectIcon`.
+
+Each dog is a sprite sheet at `public/companions/<id>.png`: five frames of 32 by 32 pixels in a row. `styles/companions.css` lists the frames and holds the idle, hover and play animations. The component only records that a dog was pressed.
+
+The browser icons are in `public/`. `icon.svg` is the source, and the PNG, ICO and Apple touch icons are exports of it.
 
 ---
 
@@ -47,11 +51,13 @@ components/
 ├── intro/
 ├── projects/      List, icons, hover card, detail view and dialog
 ├── background/
+├── companions/    Bruno and Jasmine
 └── shared/
 
 lib/
 ├── work.ts        Project copy
 ├── background.ts  Experience, education and certifications
+├── companions.ts  Names and breeds of the footer dogs
 ├── markdown.ts    Builds index.md and llms.txt from the files above
 ├── theme.ts       Saved theme
 └── site.ts        Shared links

@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "../styles/animations.css";
+@import "../styles/companions.css";
 
 /* ================================================
    DESIGN TOKENS
@@ -22,6 +23,16 @@
 
   /* Marks work in progress. The interface’s only hue. */
   --color-active: #4fae7b;
+
+  /* --- Type scale (body text is 15px, secondary text stays at text-sm) --- */
+  --text-body: 0.9375rem;
+  --text-body--line-height: 1.6;
+  --text-name: 1.375rem;
+  --text-name--line-height: 1.3;
+
+  /* --- Project modal (generates max-w-modal and max-h-modal) --- */
+  --container-modal: 46.25rem;
+  --max-height-modal: 85dvh;
 
   /* --- Letter spacing (generates tracking-* utilities) --- */
   --tracking-display: -0.04em;
@@ -120,7 +131,8 @@ body {
 /* One compact, centered column */
 @utility container-portfolio {
   width: 100%;
-  max-width: 48rem;
+  /* 600px of content plus the side padding */
+  max-width: 40.5rem;
   margin-inline: auto;
   padding-inline: 1.5rem;
 }
@@ -149,7 +161,7 @@ html:has(dialog[open]) {
 }
 
 .project-dialog[open] {
-  animation: panel-in var(--duration-base) var(--ease-out-expo);
+  animation: modal-in var(--duration-base) var(--ease-out-expo);
 }
 
 .project-dialog::backdrop {
@@ -163,7 +175,7 @@ html:has(dialog[open]) {
 
 /* ================================================
    FOOTER RULE
-   Tied to scroll position: slowly, then all at once.
+   Draws itself as the page scrolls, slowest at the start.
    Static full-width line where unsupported or motion is reduced.
    ================================================ */
 

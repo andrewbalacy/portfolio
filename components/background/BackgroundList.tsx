@@ -15,9 +15,9 @@ export default function BackgroundList({ entries }: { entries: BackgroundEntry[]
               <h3 className="font-medium text-foreground">{place}</h3>
               <p className="text-sm leading-6 text-muted">{period}</p>
             </div>
-            <p className="text-muted">{role}</p>
+            <p className="text-sm text-muted">{role}</p>
             {detail && (
-              <p className="mt-2 text-pretty text-sm leading-relaxed text-muted">
+              <p className="mt-1.5 text-pretty text-sm leading-relaxed text-muted">
                 {detail}
               </p>
             )}

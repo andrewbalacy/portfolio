@@ -1,0 +1,136 @@
+/* ================================================
+   COMPANIONS
+   Each sheet is a row of five 32px frames, shown at 28px:
+   0 sitting, 1 blinking, 2 and 3 tongue out, 4 playing.
+   step-end holds each frame, so nothing slides or blurs between them.
+   ================================================ */
+
+.companion-sprite {
+  --frame: 1.75rem;
+  width: var(--frame);
+  height: var(--frame);
+  background-size: calc(var(--frame) * 5) var(--frame);
+  image-rendering: pixelated;
+  animation: companion-blink 5s step-end infinite;
+}
+
+/* A larger press area than the art, about 44px tall. The two never overlap. */
+.companion::before {
+  content: "";
+  position: absolute;
+  inset: -0.5rem -0.125rem;
+}
+
+.companion-bruno::before {
+  left: -0.75rem;
+}
+
+.companion-jasmine::before {
+  right: -0.75rem;
+}
+
+.companion-bruno .companion-sprite {
+  background-image: url("/companions/bruno.png");
+}
+
+.companion-jasmine .companion-sprite {
+  background-image: url("/companions/jasmine.png");
+  animation-duration: 6.5s;
+  animation-delay: -2s;
+}
+
+/* The still position is what visitors who prefer reduced motion see. */
+.companion:focus-visible .companion-sprite {
+  background-position-x: calc(var(--frame) * -2);
+  animation: companion-pant 0.4s step-end infinite;
+}
+
+@media (hover: hover) {
+  .companion:hover .companion-sprite {
+    background-position-x: calc(var(--frame) * -2);
+    animation: companion-pant 0.4s step-end infinite;
+  }
+}
+
+.companion-jasmine:is(:hover, :focus-visible) .companion-sprite {
+  animation-duration: 0.9s;
+  animation-delay: 0s;
+}
+
+.companion[data-playing] .companion-sprite {
+  background-position-x: calc(var(--frame) * -4);
+  animation: companion-bounce 0.7s step-end;
+}
+
+.companion-jasmine[data-playing] .companion-sprite {
+  animation-name: companion-hop;
+}
+
+@keyframes companion-blink {
+  0%,
+  100% {
+    background-position-x: 0;
+  }
+  96% {
+    background-position-x: calc(var(--frame) * -1);
+  }
+}
+
+@keyframes companion-pant {
+  0%,
+  100% {
+    background-position-x: calc(var(--frame) * -2);
+  }
+  50% {
+    background-position-x: calc(var(--frame) * -3);
+  }
+}
+
+/* Bruno crouches, then springs straight up twice. */
+@keyframes companion-bounce {
+  0%,
+  50%,
+  90% {
+    background-position-x: calc(var(--frame) * -4);
+    transform: none;
+  }
+  12%,
+  38% {
+    background-position-x: calc(var(--frame) * -2);
+    transform: translateY(-3px);
+  }
+  20%,
+  30% {
+    background-position-x: calc(var(--frame) * -3);
+    transform: translateY(-5px);
+  }
+  60%,
+  80% {
+    background-position-x: calc(var(--frame) * -2);
+    transform: translateY(-2px);
+  }
+}
+
+/* Jasmine hops from side to side, tilting her head each way. */
+@keyframes companion-hop {
+  0%,
+  50% {
+    background-position-x: calc(var(--frame) * -4);
+    transform: translate(-2px, -2px);
+  }
+  14%,
+  64% {
+    background-position-x: calc(var(--frame) * -4);
+    transform: translateX(-2px);
+  }
+  26%,
+  76% {
+    background-position-x: calc(var(--frame) * -2);
+    transform: translate(2px, -2px);
+  }
+  40%,
+  90% {
+    background-position-x: calc(var(--frame) * -3);
+    transform: translateX(2px);
+  }
+}

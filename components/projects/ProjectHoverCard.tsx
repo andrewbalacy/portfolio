@@ -8,7 +8,7 @@ const CLOSE_DELAY = 150;
 
 interface ProjectHoverCardProps {
   href: string;
-  /** The project name and icon, which link to the detail panel. */
+  /** The project name and icon, which link to the detail view. */
   label: React.ReactNode;
   /** The card's content. */
   children: React.ReactNode;

@@ -63,7 +63,7 @@ export default function ProjectDetail({ item, titleId }: ProjectDetailProps) {
               alt={alt}
               width={SCREENSHOT_WIDTH}
               height={height}
-              sizes="(min-width: 44rem) 38rem, 92vw"
+              sizes="(min-width: 48rem) 41rem, 92vw"
               loading={index === 0 ? "eager" : "lazy"}
               className="h-auto w-full rounded-lg border border-border"
             />

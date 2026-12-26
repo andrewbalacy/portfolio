@@ -1,7 +1,9 @@
 import { EDUCATION, EXPERIENCE, type BackgroundEntry } from "./background";
+import { COMPANIONS } from "./companions";
 import {
   CONTACT_LINKS,
   INTRO,
+  LOCATION,
   PRINTR_LABS_HREF,
   RESUME_HREF,
   SITE_URL,
@@ -73,6 +75,8 @@ export function portfolioMarkdown() {
     ...EXPERIENCE.map(backgroundSection),
     "## Education and certifications",
     ...EDUCATION.map(backgroundSection),
+    "---",
+    `${LOCATION}, with ${COMPANIONS.map(({ name, breed }) => `${name} (${breed})`).join(" and ")}.`,
   ])}\n`;
 }
 
