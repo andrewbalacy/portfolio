@@ -192,7 +192,6 @@ return message.content[0].text`,
     ],
     limits: [
       "It is not a medical device, does not support clinical decisions and has never been used with real patients.",
-      "Conditions and encounters do not yet separate missing data from a failed request.",
       "The encounter count in the briefing can differ from the count on the summary card.",
     ],
     links: [
