@@ -37,6 +37,8 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
   },
+  // The preview image for both is app/opengraph-image.png, which Next picks up.
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({
