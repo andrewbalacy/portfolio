@@ -19,7 +19,7 @@ export interface Screenshot {
   height: number;
 }
 
-/** Every screenshot is captured at this width. */
+/** Every screenshot is laid out at this width. Its file can be larger, for sharper screens. */
 export const SCREENSHOT_WIDTH = 1264;
 
 export interface WorkItem {
@@ -165,6 +165,12 @@ export const WORK: WorkItem[] = [
     summary:
       "A data pipeline and dashboard for Bitcoin, Ethereum and Solana prices that also reports its own gaps and delays.",
     screenshots: [
+      {
+        src: "/projects/glacier/terminal.webp",
+        alt: "Glacier terminal for BTC/USD with a 180-day candlestick chart, a market intelligence panel, order book depth, technical indicators and market performance.",
+        caption: "The production terminal for Bitcoin, captured on December 26, 2026. The figures are a snapshot, not a live feed.",
+        height: 779,
+      },
       {
         src: "/projects/glacier/home.webp",
         alt: "Glacier home page with the headline “See beyond price. Understand the market.”",
