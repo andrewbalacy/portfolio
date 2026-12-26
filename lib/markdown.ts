@@ -6,7 +6,6 @@ import {
   LOCATION,
   PRINTR_LABS_HREF,
   RESUME_HREF,
-  SIGNATURE,
   SITE_URL,
 } from "./site";
 import { CURRENT_WORK, WORK, type WorkItem } from "./work";
@@ -78,7 +77,6 @@ export function portfolioMarkdown() {
     ...EDUCATION.map(backgroundSection),
     "---",
     `${LOCATION}, with ${COMPANIONS.map(({ name, breed }) => `${name} (${breed})`).join(" and ")}.`,
-    SIGNATURE,
   ])}\n`;
 }
 

@@ -175,7 +175,7 @@ html:has(dialog[open]) {
 
 /* ================================================
    FOOTER RULE
-   Tied to scroll position: slowly, then all at once.
+   Draws itself as the page scrolls, slowest at the start.
    Static full-width line where unsupported or motion is reduced.
    ================================================ */
 
