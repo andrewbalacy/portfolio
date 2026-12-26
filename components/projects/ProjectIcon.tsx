@@ -7,8 +7,6 @@ const SIZES = {
   base: "size-10 rounded-[9px]",
   /** Sits beside an entry in the experience list. */
   small: "size-7.5 rounded-[7px]",
-  /** Sits beside the project name in the status pill. */
-  inline: "size-4.5 rounded-[4px]",
 };
 
 interface ProjectIconProps {

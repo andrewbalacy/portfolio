@@ -38,9 +38,12 @@ export default function Intro() {
           label={
             <>
               <span aria-hidden="true" className="size-1.5 rounded-full bg-active" />
-              Currently building
-              <ProjectIcon id={CURRENT_WORK.slug} size="inline" />
-              <span className="font-medium">{CURRENT_WORK.name}</span>
+              <span>
+                Currently building{" "}
+                <span className="font-medium underline decoration-status-foreground/50 underline-offset-4">
+                  {CURRENT_WORK.name}
+                </span>
+              </span>
             </>
           }
         >
