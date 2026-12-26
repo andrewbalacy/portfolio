@@ -1,27 +1,14 @@
 import Image from "next/image";
 import type { ProjectId } from "@/lib/work";
 
-const TILE = "grid shrink-0 place-items-center overflow-hidden";
-
-const SIZES = {
-  base: "size-10 rounded-[9px]",
-  /** Sits beside an entry in the experience list. */
-  small: "size-7.5 rounded-[7px]",
-};
-
-interface ProjectIconProps {
-  id: ProjectId;
-  size?: keyof typeof SIZES;
-}
+const TILE = "grid size-10 shrink-0 place-items-center overflow-hidden rounded-[9px]";
 
 /** Each project's own logo, in its own colors, which stay fixed across themes. */
-export default function ProjectIcon({ id, size = "base" }: ProjectIconProps) {
-  const tile = `${TILE} ${SIZES[size]}`;
-
+export default function ProjectIcon({ id }: { id: ProjectId }) {
   switch (id) {
     case "printr-labs":
       return (
-        <svg aria-hidden="true" viewBox="0 0 100 100" className={tile}>
+        <svg aria-hidden="true" viewBox="0 0 100 100" className={TILE}>
           <rect width="100" height="100" fill="#c4b5fd" />
           <path
             transform="translate(22 22) scale(.56)"
@@ -33,7 +20,7 @@ export default function ProjectIcon({ id, size = "base" }: ProjectIconProps) {
       return (
         <span
           aria-hidden="true"
-          className={`${tile} border border-border bg-black pb-1 text-2xl font-bold leading-none tracking-tight text-white`}
+          className={`${TILE} border border-border bg-black pb-1 text-2xl font-bold leading-none tracking-tight text-white`}
         >
           s.
         </span>
@@ -46,7 +33,7 @@ export default function ProjectIcon({ id, size = "base" }: ProjectIconProps) {
           width={40}
           height={40}
           unoptimized
-          className={tile}
+          className={TILE}
         />
       );
   }
