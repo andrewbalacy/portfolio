@@ -5,9 +5,9 @@ export default function BackgroundList({ entries }: { entries: BackgroundEntry[]
   return (
     <ul className="space-y-6">
       {entries.map(({ organization, place, role, period, detail }) => (
-        <li key={`${place} ${role}`} className="flex gap-3.5">
-          {/* Centers the icon on the 24px line that holds the name. */}
-          <div className="-mt-0.75">
+        <li key={`${place} ${role}`} className="flex gap-4">
+          {/* Centers the icon on the first two lines, as in the project list. */}
+          <div className="mt-0.5 shrink-0">
             <OrganizationIcon id={organization} />
           </div>
           <div className="min-w-0 flex-1">
