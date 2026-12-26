@@ -13,13 +13,13 @@ export default function Home() {
     <div className="container-portfolio pb-12 pt-14 text-body sm:pt-20">
       <main className="space-y-14 sm:space-y-16">
         <Intro />
-        <Section id="projects" title="Selected projects">
+        <Section id="projects" title="Projects">
           <ProjectList />
         </Section>
         <Section id="experience" title="Experience">
           <BackgroundList entries={EXPERIENCE} />
         </Section>
-        <Section id="education" title="Education and certifications">
+        <Section id="education" title="Education &amp; certifications">
           <BackgroundList entries={EDUCATION} />
         </Section>
       </main>
