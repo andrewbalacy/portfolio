@@ -180,7 +180,9 @@ return message.content[0].text`,
       "Next.js server components read Patient, Encounter, Condition and AllergyIntolerance records from the public SMART Health IT sandbox. Relevance is a list of weighted terms: a fracture counts for 3, arthritis for 2 and a mention of a knee for 1.",
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "FHIR R4"],
     myPart: [
-      "I defined the intake workflow from my clinic work and decided what the summary should show.",
+      "I defined OrthoIntake’s workflow based on my experience working in a high-volume orthopedic walk-in clinic, where patient intake can become a bottleneck, particularly when patients have an existing relationship with a specialist.",
+      "I wanted the briefing to surface the reason for the visit and relevant patient history, including prior encounters, so staff could identify information requiring clinical review without replacing clinical judgment.",
+      "I directed development with Claude Code and reviewed the application against my firsthand clinical experience. During manual production testing, I identified unreliable patient switching, requested remediation, and verified that displayed records matched the selected patients during regression testing.",
     ],
     aiPart: "Built with Claude Code.",
     results: [
