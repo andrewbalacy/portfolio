@@ -135,7 +135,7 @@ return message.content[0].text`,
     },
     stack: ["Python", "Anthropic API"],
     myPart: [
-      "I chose the use case, the profile fields and the prompts.",
+      "I created Advisor Brief as a hands-on experiment to understand how the Claude API could be integrated into a Python application. I selected a client briefing as a practical use case for exploring structured inputs and prompt-driven outputs. I evaluated the generated follow-up questions to assess their relevance to the supplied client profile.",
     ],
     aiPart:
       "Claude has two separate roles here. As a coding assistant, it helped me write the Python code. Inside the application, the Claude API generates the brief and the questions each time the script runs.",
