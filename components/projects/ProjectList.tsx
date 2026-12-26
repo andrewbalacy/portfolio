@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { WORK } from "@/lib/work";
 import ProjectIcon from "./ProjectIcon";
@@ -15,7 +16,14 @@ export default function ProjectList() {
           >
             <ProjectIcon id={slug} />
             <span className="min-w-0 flex-1">
-              <span className="block font-medium text-foreground">{name}</span>
+              <span className="flex items-center gap-1 font-medium text-foreground">
+                {name}
+                <ArrowUpRight
+                  aria-hidden="true"
+                  size={14}
+                  className="shrink-0 text-muted opacity-0 transition-opacity duration-(--duration-fast) group-hover:opacity-100 group-focus-visible:opacity-100"
+                />
+              </span>
               <span className="block text-sm text-muted">{tagline}</span>
             </span>
             <span className="hidden text-sm text-muted sm:block">{stage}</span>
