@@ -21,16 +21,12 @@ export const EXPERIENCE: BackgroundEntry[] = [
     place: "printr labs.",
     role: "Founder",
     period: "Dec 2026 – present",
-    detail:
-      "I run a one-person digital agency focused on helping local service businesses improve their digital presence and customer workflows. My responsibilities span requirements gathering, AI-assisted development, testing, deployment and business development.",
   },
   {
     organization: "ibji",
     place: "Illinois Bone & Joint Institute",
     role: "Medical Assistant",
     period: "Feb 2025 – present",
-    detail:
-      "In a walk-in orthopedic clinic, I manage provider queues of 35 to 40 encounters on a typical day. I have trained at least three medical assistants in Epic and clinic workflows, and I started a workflow assessment that led management to make some of the changes I recommended.",
   },
   {
     organization: "athletico",
