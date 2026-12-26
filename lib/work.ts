@@ -289,7 +289,7 @@ return message.content[0].text`,
     stack: ["React", "Next.js", "TypeScript", "Tailwind CSS"],
     myPart: [
       "I designed Slate around a problem I experienced while working four ten-hour clinical shifts each week: deciding which personal, academic and professional goals to prioritize with the time and energy I had remaining.",
-      "I initially explored the concept through a ChatGPT project before developing it into a rule-based application. I selected energy, workload and available time as inputs because my capacity varied considerably depending on the demands of each workday. I evaluated the original concept through practical scenarios drawn from my own routine, prioritizing straightforward, actionable plans rather than generic productivity advice.",
+      "I initially explored the concept through a ChatGPT project before developing it into a rule-based application. I selected energy, workload and work schedule as inputs because my capacity varied considerably depending on the demands of each workday. I evaluated the original concept through practical scenarios drawn from my own routine, prioritizing straightforward, actionable plans rather than generic productivity advice.",
     ],
     aiPart:
       "Built with Claude Code. The recommendations themselves come from fixed rules, not an AI model.",
