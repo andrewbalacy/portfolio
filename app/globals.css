@@ -29,7 +29,7 @@
   --color-status-border: rgb(180 148 220 / 0.35);
   --color-status-foreground: #cdc3f3;
 
-  /* --- Type scale (body text is 15px, secondary text stays at text-sm, header details are 13px) --- */
+  /* --- Type scale (body text is 15px, secondary text stays at text-sm, header details and section labels are 13px) --- */
   --text-body: 0.9375rem;
   --text-body--line-height: 1.6;
   --text-caption: 0.8125rem;
@@ -44,6 +44,7 @@
   /* --- Letter spacing (generates tracking-* utilities) --- */
   --tracking-display: -0.04em;
   --tracking-heading: -0.03em;
+  --tracking-label: 0.06em;
 
   /* --- Animation durations --- */
   --duration-fast: 150ms;
