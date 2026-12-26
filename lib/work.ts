@@ -110,48 +110,6 @@ export const WORK: WorkItem[] = [
     links: [{ label: "Website", href: PRINTR_LABS_HREF }],
   },
   {
-    slug: "advisor-brief",
-    name: "Advisor Brief",
-    tagline: "Claude API-powered meeting preparation",
-    stage: "Prototype",
-    summary:
-      "A small Python tool that calls the Claude API to turn a client profile into a pre-meeting brief and three follow-up questions.",
-    screenshots: [],
-    problem:
-      "Preparing for a client meeting means turning scattered profile details into a few useful talking points.",
-    approach:
-      "The script takes structured client details: age, risk tolerance, goals and portfolio value. One prompt asks for a short brief with talking points. A second asks for three questions the advisor should raise.",
-    architecture:
-      "One Python file makes two Claude API calls, one for the brief and one for the questions, and prints both.",
-    code: {
-      label: "From advisor_brief.py",
-      source: `message = client.messages.create(
-    model="claude-sonnet-4-6",
-    max_tokens=512,
-    messages=[{"role": "user", "content": prompt}]
-)
-
-return message.content[0].text`,
-    },
-    stack: ["Python", "Anthropic API"],
-    myPart: [
-      "I created Advisor Brief as a hands-on experiment to understand how the Claude API could be integrated into a Python application. I selected a client briefing as a practical use case for exploring structured inputs and prompt-driven outputs, and I chose the profile fields and prompts. I read the generated follow-up questions to judge how relevant they were to the supplied client profile.",
-    ],
-    aiPart:
-      "Claude has two separate roles here. As a coding assistant, it helped me write the Python code. Inside the application, the Claude API generates the brief and the questions each time the script runs.",
-    results: [
-      "A feasibility experiment. I have not measured the quality of its output.",
-    ],
-    limits: [
-      "It uses one made-up client profile.",
-      "It has no tool use, output checks or automated tests.",
-      "It drafts preparation notes for an advisor. It does not give financial advice.",
-    ],
-    links: [
-      { label: "Source", href: "https://github.com/andrewbalacy/advisor-brief" },
-    ],
-  },
-  {
     slug: "orthointake",
     name: "OrthoIntake",
     tagline: "FHIR-powered clinical intake prototype",
@@ -304,6 +262,48 @@ return message.content[0].text`,
     links: [
       { label: "Demo", href: "https://slate-xi-vert.vercel.app/?demo=true" },
       { label: "Source", href: "https://github.com/andrewbalacy/slate" },
+    ],
+  },
+  {
+    slug: "advisor-brief",
+    name: "Advisor Brief",
+    tagline: "Claude API-powered meeting preparation",
+    stage: "Prototype",
+    summary:
+      "A small Python tool that calls the Claude API to turn a client profile into a pre-meeting brief and three follow-up questions.",
+    screenshots: [],
+    problem:
+      "Preparing for a client meeting means turning scattered profile details into a few useful talking points.",
+    approach:
+      "The script takes structured client details: age, risk tolerance, goals and portfolio value. One prompt asks for a short brief with talking points. A second asks for three questions the advisor should raise.",
+    architecture:
+      "One Python file makes two Claude API calls, one for the brief and one for the questions, and prints both.",
+    code: {
+      label: "From advisor_brief.py",
+      source: `message = client.messages.create(
+    model="claude-sonnet-4-6",
+    max_tokens=512,
+    messages=[{"role": "user", "content": prompt}]
+)
+
+return message.content[0].text`,
+    },
+    stack: ["Python", "Anthropic API"],
+    myPart: [
+      "I created Advisor Brief as a hands-on experiment to understand how the Claude API could be integrated into a Python application. I selected a client briefing as a practical use case for exploring structured inputs and prompt-driven outputs, and I chose the profile fields and prompts. I read the generated follow-up questions to judge how relevant they were to the supplied client profile.",
+    ],
+    aiPart:
+      "Claude has two separate roles here. As a coding assistant, it helped me write the Python code. Inside the application, the Claude API generates the brief and the questions each time the script runs.",
+    results: [
+      "A feasibility experiment. I have not measured the quality of its output.",
+    ],
+    limits: [
+      "It uses one made-up client profile.",
+      "It has no tool use, output checks or automated tests.",
+      "It drafts preparation notes for an advisor. It does not give financial advice.",
+    ],
+    links: [
+      { label: "Source", href: "https://github.com/andrewbalacy/advisor-brief" },
     ],
   },
 ];
