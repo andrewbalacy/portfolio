@@ -48,7 +48,7 @@ app/
 └── work/[slug]/page.tsx
 
 components/
-├── icons/         Brand marks missing from Lucide
+├── icons/         GitHub and LinkedIn marks
 ├── intro/
 ├── projects/      List, icons, hover card, detail view and dialog
 ├── background/

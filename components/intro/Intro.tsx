@@ -20,25 +20,27 @@ export default function Intro() {
           loading="eager"
           className="size-12 shrink-0 rounded-full ring-1 ring-subtle/70"
         />
-        <h1 className="mr-auto text-name font-semibold tracking-heading text-foreground">
-          Andrew Balacy
-        </h1>
+        <div className="mr-auto">
+          <h1 className="text-name font-semibold tracking-heading text-foreground">
+            Andrew Balacy
+          </h1>
+          <ContactLinks />
+        </div>
         <ThemeToggle />
       </div>
 
       <p className="mt-5 text-pretty text-foreground">
         {INTRO}
       </p>
-      {/* Anchors the hover card on narrow screens, where the name sits too far right. */}
-      <p className="relative mt-4 flex items-center gap-2.5 text-muted">
-        <span aria-hidden="true" className="size-1.5 rounded-full bg-active" />
-        <span>Currently building</span>
+      <div className="mt-5">
         <ProjectHoverCard
           href={`/work/${CURRENT_WORK.slug}`}
           label={
             <>
+              <span aria-hidden="true" className="size-1.5 rounded-full bg-active" />
+              Currently building
               <ProjectIcon id={CURRENT_WORK.slug} size="inline" />
-              {CURRENT_WORK.name}
+              <span className="font-medium">{CURRENT_WORK.name}</span>
             </>
           }
         >
@@ -55,9 +57,7 @@ export default function Intro() {
             </TextLink>
           </span>
         </ProjectHoverCard>
-      </p>
-
-      <ContactLinks />
+      </div>
     </header>
   );
 }

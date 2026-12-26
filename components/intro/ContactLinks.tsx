@@ -5,18 +5,16 @@ import { linkProps } from "@/lib/links";
 import { CONTACT_LINKS } from "@/lib/site";
 
 /** Links listed here show only their icon. Any other link shows its label. */
-const ICONS: Record<string, React.ComponentType<{ size: number; strokeWidth: number }>> = {
+const ICONS: Record<string, React.ComponentType<{ size: number }>> = {
   Email: Mail,
   GitHub: GitHubIcon,
   LinkedIn: LinkedInIcon,
 };
 
-const FADE = "transition-opacity group-hover:opacity-60";
-
 export default function ContactLinks() {
   return (
-    // The offset lines the first icon up with the column, not its press area.
-    <ul className="-ml-2.5 mt-4 flex items-center text-foreground">
+    // The offset lines the first icon up with the name, not its press area.
+    <ul className="-ml-1.75 flex items-center text-caption text-muted">
       {CONTACT_LINKS.map(({ label, href }) => {
         const Icon = ICONS[label];
 
@@ -24,20 +22,18 @@ export default function ContactLinks() {
           <li key={label}>
             <a
               {...linkProps(href, label)}
-              className="focus-ring group relative flex h-9 items-center px-2.5"
+              className="focus-ring group relative flex h-6 items-center gap-1 whitespace-nowrap px-1.75 transition-colors hover:text-foreground"
             >
               {Icon ? (
                 <>
-                  <span className={FADE}>
-                    <Icon size={18} strokeWidth={1.8} />
-                  </span>
-                  <Tooltip className="top-full">{label}</Tooltip>
+                  <Icon size={15} />
+                  <Tooltip className="top-full mt-1">{label}</Tooltip>
                 </>
               ) : (
-                <span className={`flex items-center gap-1 ${FADE}`}>
+                <>
                   {label}
-                  <ArrowUpRight aria-hidden="true" size={14} strokeWidth={1.8} />
-                </span>
+                  <ArrowUpRight aria-hidden="true" size={14} />
+                </>
               )}
             </a>
           </li>
