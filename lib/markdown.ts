@@ -47,7 +47,7 @@ function projectSection(item: WorkItem) {
         .map((step, index) => `${index + 1}. ${step.name}: ${step.detail}`)
         .join("\n")}`,
     code && `${code.label}:\n\n\`\`\`python\n${code.source}\n\`\`\``,
-    `#### My part\n\n${item.myPart}`,
+    `#### My part\n\n${item.myPart.join("\n\n")}`,
     `#### AI’s part\n\n${item.aiPart}`,
     `#### Results\n\n${list(item.results)}`,
     `#### Limits\n\n${list(item.limits)}`,

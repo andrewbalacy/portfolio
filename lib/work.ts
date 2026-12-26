@@ -36,7 +36,8 @@ export interface WorkItem {
   flow?: { label: string; steps: FlowStep[] };
   code?: { label: string; source: string };
   stack: string[];
-  myPart: string;
+  /** One entry per paragraph. */
+  myPart: string[];
   aiPart: string;
   results: string[];
   limits: string[];
@@ -91,8 +92,9 @@ export const WORK: WorkItem[] = [
       "D1",
       "Apps Script",
     ],
-    myPart:
+    myPart: [
       "I set the requirements, run acceptance tests, approve every merge and deploy to production myself. I also define each agent’s role and what it can reach.",
+    ],
     aiPart:
       "Claude Code writes most of the code. Claude, ChatGPT and Grok agents have separate roles and written handoffs. Nothing is sent, spent or deployed without my approval.",
     results: [
@@ -132,7 +134,9 @@ export const WORK: WorkItem[] = [
 return message.content[0].text`,
     },
     stack: ["Python", "Anthropic API"],
-    myPart: "I chose the use case, the profile fields and the prompts.",
+    myPart: [
+      "I created Advisor Brief as a hands-on experiment to understand how the Claude API could be integrated into a Python application. I selected a client briefing as a practical use case for exploring structured inputs and prompt-driven outputs, and I chose the profile fields and prompts. I read the generated follow-up questions to judge how relevant they were to the supplied client profile.",
+    ],
     aiPart:
       "Claude has two separate roles here. As a coding assistant, it helped me write the Python code. Inside the application, the Claude API generates the brief and the questions each time the script runs.",
     results: [
@@ -175,8 +179,11 @@ return message.content[0].text`,
     architecture:
       "Next.js server components read Patient, Encounter, Condition and AllergyIntolerance records from the public SMART Health IT sandbox. Relevance is a list of weighted terms: a fracture counts for 3, arthritis for 2 and a mention of a knee for 1.",
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "FHIR R4"],
-    myPart:
-      "I defined the intake workflow from my clinic work and decided what the summary should show.",
+    myPart: [
+      "I defined OrthoIntake’s workflow based on my experience working in a high-volume orthopedic walk-in clinic, where patient intake can become a bottleneck, particularly when patients have an existing relationship with a specialist.",
+      "I wanted the briefing to surface the reason for the visit and relevant patient history, including prior encounters, so staff could identify information requiring clinical review without replacing clinical judgment.",
+      "I directed development with Claude Code and reviewed the application against my firsthand clinical experience. During manual production testing, I identified unreliable patient switching, requested remediation, and verified that displayed records matched the selected patients during regression testing.",
+    ],
     aiPart: "Built with Claude Code.",
     results: [
       "Missing allergy data is never shown as “no known allergies”. A documented negative, an empty record and a failed request each read differently.",
@@ -185,7 +192,6 @@ return message.content[0].text`,
     ],
     limits: [
       "It is not a medical device, does not support clinical decisions and has never been used with real patients.",
-      "Conditions and encounters do not yet separate missing data from a failed request.",
       "The encounter count in the briefing can differ from the count on the summary card.",
     ],
     links: [
@@ -225,7 +231,10 @@ return message.content[0].text`,
       ],
     },
     stack: ["Python", "FastAPI", "PostgreSQL", "Next.js", "TypeScript"],
-    myPart: "I set the scope, the data rules and the release checks.",
+    myPart: [
+      "Drawing on my experience with digital asset markets, I defined Glacier’s analytical scope to consolidate market context, support and resistance, momentum, volatility and liquidity into a single terminal.",
+      "I wanted to understand how financial data is collected, processed and validated beneath the interface. I directed development with Claude Code, requested historical data coverage checks, and reviewed the terminal for inaccurate data and potentially misleading visualizations. I prioritized data integrity and responsible presentation because misleading market data can influence real financial decisions.",
+    ],
     aiPart: "Built with Claude Code.",
     results: [
       "A local run loaded 720 days of daily prices for each of three assets with no gaps, and repeat runs created no duplicates.",
@@ -277,7 +286,10 @@ return message.content[0].text`,
       ],
     },
     stack: ["React", "Next.js", "TypeScript", "Tailwind CSS"],
-    myPart: "I designed the capacity model, the rules and the product direction.",
+    myPart: [
+      "I designed Slate around a problem I experienced while working four ten-hour clinical shifts each week: deciding which personal, academic and professional goals to prioritize with the time and energy I had remaining.",
+      "I initially explored the concept through a ChatGPT project before developing it into a rule-based application. I selected energy, workload and work schedule as inputs because my capacity varied considerably depending on the demands of each workday. I evaluated the original concept through practical scenarios drawn from my own routine, prioritizing straightforward, actionable plans rather than generic productivity advice.",
+    ],
     aiPart:
       "Built with Claude Code. The recommendations themselves come from fixed rules, not an AI model.",
     results: [
