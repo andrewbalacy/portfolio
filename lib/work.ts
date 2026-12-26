@@ -286,7 +286,7 @@ return message.content[0].text`,
     ],
     limits: [
       "The plan blocks are written around my own schedule.",
-      "The confidence figures it displays are fixed values, not measured predictions.",
+      "The confidence figures it displays are set by fixed rules, not measured predictions.",
       "Data stays in the browser, and there are no automated tests. OrthoIntake and Glacier, which came later, have them.",
     ],
     links: [
