@@ -16,14 +16,18 @@ export default function ProjectIcon({ id }: { id: ProjectId }) {
           />
         </svg>
       );
+    case "glacier":
+    case "advisor-brief":
     case "slate":
       return (
-        <span
-          aria-hidden="true"
-          className={`${TILE} border border-border bg-black pb-1 text-2xl font-bold leading-none tracking-tight text-white`}
-        >
-          s.
-        </span>
+        <Image
+          src={`/projects/${id}/icon.webp`}
+          alt=""
+          width={40}
+          height={40}
+          unoptimized
+          className={TILE}
+        />
       );
     default:
       return (

@@ -29,7 +29,7 @@ Every route is prerendered. `app/@modal/(.)work/[slug]` intercepts clicks from t
 
 There are five client components. `ThemeToggle` switches between the dark default and the light theme, and a small script in the document head applies a saved choice before the first paint. `ProjectDialog` wraps the native `<dialog>`, which handles focus, Escape and the inert page behind it. `ProjectHoverCard` shows a preview while its link is hovered or has keyboard focus. Touch skips it and opens the project. `ChicagoClock` shows the time in the footer once the browser takes over, because the page itself is static. `Companion` is one of the two footer dogs.
 
-Project icons are SVG files at `public/projects/<slug>/icon.svg`, all drawn on a 100-unit square. The printr labs. monogram and the Slate wordmark are drawn in `ProjectIcon`.
+Project icons live at `public/projects/<slug>/`. OrthoIntake's is an SVG on a 100-unit square, and the Glacier, Advisor Brief and Slate icons are 160px WebP exports of supplied artwork. The printr labs. monogram is drawn in `ProjectIcon`.
 
 Each dog is a sprite sheet at `public/companions/<id>.png`: five frames of 32 by 32 pixels in a row. `styles/companions.css` lists the frames and holds the idle, hover and play animations. The component only records that a dog was pressed.
 

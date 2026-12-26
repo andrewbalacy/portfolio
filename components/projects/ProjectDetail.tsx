@@ -47,7 +47,12 @@ export default function ProjectDetail({ item, titleId }: ProjectDetailProps) {
         {item.links.length > 0 && (
           <p className="mt-3 flex flex-wrap gap-x-6">
             {item.links.map(({ label, href }) => (
-              <TextLink key={href} href={href} label={`${item.name} ${label.toLowerCase()}`}>
+              <TextLink
+                key={href}
+                href={href}
+                label={`${item.name} ${label.toLowerCase()}`}
+                arrow
+              >
                 {label}
               </TextLink>
             ))}
