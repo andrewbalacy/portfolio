@@ -3,8 +3,9 @@ import ProjectHoverCard from "@/components/projects/ProjectHoverCard";
 import ProjectIcon from "@/components/projects/ProjectIcon";
 import TextLink from "@/components/shared/TextLink";
 import ThemeToggle from "@/components/shared/ThemeToggle";
-import { CONTACT_LINKS, INTRO, PRINTR_LABS_HREF } from "@/lib/site";
+import { INTRO, PRINTR_LABS_HREF } from "@/lib/site";
 import { CURRENT_WORK } from "@/lib/work";
+import ContactLinks from "./ContactLinks";
 
 export default function Intro() {
   return (
@@ -56,13 +57,7 @@ export default function Intro() {
         </ProjectHoverCard>
       </p>
 
-      <p className="mt-4 flex flex-wrap gap-x-6">
-        {CONTACT_LINKS.map(({ label, href }) => (
-          <TextLink key={label} href={href}>
-            {label}
-          </TextLink>
-        ))}
-      </p>
+      <ContactLinks />
     </header>
   );
 }
