@@ -139,7 +139,7 @@ Avoid unnecessary visual noise or generic templates.
 
 # Selected Projects
 
-The homepage lists five projects in this order: printr labs., Advisor Brief, OrthoIntake, Glacier and Slate.
+The homepage lists five projects in this order: printr labs., OrthoIntake, Glacier, Slate and Advisor Brief.
 
 Each opens in a centered modal with its own address, `/work/<slug>`. The same address loads a full page on a direct visit. Both show the overview, screenshots, problem, approach, architecture, my part, the AI's part, results and limits.
 
