@@ -162,7 +162,7 @@ export const WORK: WorkItem[] = [
     slug: "glacier",
     name: "Glacier",
     tagline: "Market intelligence and data infrastructure",
-    stage: "In development",
+    stage: "Live",
     summary:
       "A data pipeline and dashboard for Bitcoin, Ethereum and Solana prices that also reports its own gaps and delays.",
     screenshots: [
@@ -207,7 +207,6 @@ export const WORK: WorkItem[] = [
       "95th-percentile response time was under 350 ms on the seven endpoints benchmarked, measured locally.",
     ],
     limits: [
-      "It is still in development.",
       "The benchmarks come from my machine, not from production traffic.",
       "It does not trade or give investment advice.",
     ],
