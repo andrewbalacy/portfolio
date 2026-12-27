@@ -144,8 +144,9 @@ export const WORK: WorkItem[] = [
     ],
     aiPart: "Built with Claude Code.",
     results: [
+      "Switching patients on the live app now takes about 0.3 seconds, down from about 1.7. That is a small sample from one computer.",
       "Missing allergy data is never shown as “no known allergies”. A documented negative, an empty record and a failed request each read differently.",
-      "13 regression tests cover those allergy rules, and all pass.",
+      "15 unit tests cover those allergy rules and failed requests, and 21 browser tests cover patient switching. All pass.",
       "Two views disagreed about a patient’s most recent encounter. I traced it to different record sets and fixed it with shared logic.",
     ],
     limits: [
@@ -161,7 +162,7 @@ export const WORK: WorkItem[] = [
     slug: "glacier",
     name: "Glacier",
     tagline: "Market intelligence and data infrastructure",
-    stage: "In development",
+    stage: "Live",
     summary:
       "A data pipeline and dashboard for Bitcoin, Ethereum and Solana prices that also reports its own gaps and delays.",
     screenshots: [
@@ -206,7 +207,6 @@ export const WORK: WorkItem[] = [
       "95th-percentile response time was under 350 ms on the seven endpoints benchmarked, measured locally.",
     ],
     limits: [
-      "It is still in development.",
       "The benchmarks come from my machine, not from production traffic.",
       "It does not trade or give investment advice.",
     ],
@@ -221,7 +221,7 @@ export const WORK: WorkItem[] = [
     tagline: "Personal execution and planning system",
     stage: "Demo",
     summary:
-      "A daily planner that turns energy, workload and time limits into a plan and explains each decision.",
+      "A daily planner that turns energy, workload and work schedule into a plan and explains each decision.",
     screenshots: [
       {
         src: "/projects/slate/dashboard.webp",
