@@ -56,9 +56,9 @@ export const WORK: WorkItem[] = [
     screenshots: [
       {
         src: "/projects/printr-labs/home.webp",
-        alt: "printr labs. home page with the headline “Turn more inquiries into booked jobs.”",
+        alt: "printr labs. home page with the headline “Turn more inquiries into booked jobs.” above an interactive inquiry demo.",
         caption: "The agency’s website.",
-        height: 800,
+        height: 790,
       },
       {
         src: "/projects/printr-labs/evervorn.webp",
