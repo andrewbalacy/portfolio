@@ -56,15 +56,15 @@ export const WORK: WorkItem[] = [
     screenshots: [
       {
         src: "/projects/printr-labs/home.webp",
-        alt: "printr labs. home page with the headline “Turn more inquiries into booked jobs.”",
+        alt: "printr labs. home page with the headline “Turn more inquiries into booked jobs.” above an inquiry demo with made-up sample customers.",
         caption: "The agency’s website.",
-        height: 800,
+        height: 790,
       },
       {
         src: "/projects/printr-labs/evervorn.webp",
         alt: "Concept page for Evervorn Heating & Cooling, labeled as an in-house concept for a fictional business.",
         caption: "One of three concept projects. Evervorn is a fictional business, and its images are AI-generated.",
-        height: 800,
+        height: 790,
       },
     ],
     problem:
