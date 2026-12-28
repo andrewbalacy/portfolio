@@ -64,7 +64,7 @@ export const WORK: WorkItem[] = [
         src: "/projects/printr-labs/evervorn.webp",
         alt: "Concept page for Evervorn Heating & Cooling, labeled as an in-house concept for a fictional business.",
         caption: "One of three concept projects. Evervorn is a fictional business, and its images are AI-generated.",
-        height: 800,
+        height: 790,
       },
     ],
     problem:
