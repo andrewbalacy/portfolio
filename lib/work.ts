@@ -31,6 +31,7 @@ export interface WorkItem {
   summary: string;
   screenshots: Screenshot[];
   problem: string;
+  motivation?: string;
   approach: string;
   architecture: string;
   flow?: { label: string; steps: FlowStep[] };
@@ -41,6 +42,10 @@ export interface WorkItem {
   aiPart: string;
   results: string[];
   limits: string[];
+  /** Case-study headings to use in place of “Architecture” and “Results”. */
+  headings?: { architecture: string; results: string };
+  /** Planned or experimental work. Nothing here may read as released. */
+  futureResearch?: string[];
   links: { label: string; href: string }[];
 }
 
@@ -112,49 +117,91 @@ export const WORK: WorkItem[] = [
   {
     slug: "orthointake",
     name: "OrthoIntake",
-    tagline: "FHIR-powered clinical intake prototype",
+    tagline: "Orthopedic intake workflow prototype",
     stage: "Prototype",
     summary:
-      "A pre-visit summary for a walk-in orthopedic clinic, modeled on the intake work I do as a medical assistant. It is an educational prototype with synthetic patients.",
+      "An interactive prototype that follows an orthopedic visit from the front desk to rooming, with 24 synthetic patients. It is a personal educational project and is not used in any clinic.",
     screenshots: [
       {
-        src: "/projects/orthointake/intake.webp",
-        alt: "Intake view for a synthetic patient. The briefing says allergy status is unknown because the chart holds no allergy information.",
-        caption: "The intake view for a synthetic patient. Missing allergy data reads as unknown.",
+        src: "/projects/orthointake/front-desk.webp",
+        alt: "Front desk pre-intake for a simulated patient, asking whether the problem was already evaluated. A side panel lists the answers so far: left knee and right wrist, fall on ice, December 29.",
+        caption: "Front desk: five plain-language questions. Any of them can be unsure or skipped.",
         height: 800,
       },
       {
-        src: "/projects/orthointake/fhir-explorer.webp",
-        alt: "FHIR Explorer listing Patient, Condition, AllergyIntolerance and Encounter resources beside the values the app extracted.",
-        caption: "The FHIR Explorer shows the source records beside what the app took from them.",
+        src: "/projects/orthointake/verification.webp",
+        alt: "Medical assistant view of the same simulated patient. Each front desk answer is marked not verified, above a button labeled Verify and begin rooming.",
+        caption: "Medical assistant: registration answers arrive unverified and count only after someone confirms them.",
         height: 800,
+      },
+      {
+        src: "/projects/orthointake/body-map.webp",
+        alt: "Body map of a left knee with one marker on the inner side, labeled pain and swelling.",
+        caption: "The optional body map records where the patient points and what they feel there. No clinician has reviewed the drawings yet.",
+        height: 800,
+      },
+      {
+        src: "/projects/orthointake/hpi-preview.webp",
+        alt: "Structured intake answers beside a history of present illness written from them, with a list of what was not asked.",
+        caption: "The history of present illness is written from the recorded answers alone. Questions that were not asked are listed below it.",
+        height: 800,
+      },
+      {
+        src: "/projects/orthointake/mobile.webp",
+        alt: "Three phone screens for the same simulated patient: injury questions, the knee body map and the generated history.",
+        caption: "The same visit at phone size. All screenshots show a synthetic patient on the live site, January 1, 2027.",
+        height: 844,
       },
     ],
     problem:
-      "Before an orthopedic visit, the useful history is in the chart but spread across many screens.",
+      "Orthopedic intake asks for the same story more than once. The front desk, the medical assistant and the chart each hold a part of it, and staff piece it together while the patient waits.",
+    motivation:
+      "I work as an orthopedic medical assistant, so this is intake I do myself. I wanted to see what it could look like if each step passed on what it learned and showed what was still unconfirmed.",
     approach:
-      "The app follows the order of a walk-in front desk: a waiting-room list, one chart per patient and a short briefing. A separate view shows the raw FHIR data beside what the app took from it.",
+      "The workflow came first. The front desk records five plain-language answers, and a medical assistant verifies or corrects them before they count. A question nobody asked stays “not asked” and is never written as a denial.",
     architecture:
-      "Next.js server components read Patient, Encounter, Condition and AllergyIntolerance records from the public SMART Health IT sandbox. Relevance is a list of weighted terms: a fracture counts for 3, arthritis for 2 and a mention of a knee for 1.",
+      "Next.js server components read Patient, Encounter, Condition and AllergyIntolerance records in FHIR R4 format, from the public SMART Health IT sandbox or from 24 synthetic charts stored with the code. The two sources never mix. Body regions, questions and wording are data, so the tap, typed and body map inputs share one visit record. Today’s answers stay in the browser tab.",
+    flow: {
+      label: "How a simulated visit moves through the app",
+      steps: [
+        { name: "Front desk pre-intake", detail: "Where, what happened, when, and prior care" },
+        { name: "Verification", detail: "A medical assistant confirms, corrects or discards it" },
+        { name: "Structured rooming", detail: "One or more complaints, by tapping or typing" },
+        { name: "Body map", detail: "Optional, for the knee, shoulder, low back, hand and wrist" },
+        { name: "Chart check", detail: "Denied history is compared with the chart and asked again if they differ" },
+        { name: "HPI preview", detail: "Fixed sentences from the answers, open to editing" },
+      ],
+    },
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "FHIR R4"],
     myPart: [
       "I defined OrthoIntake’s workflow based on my experience working in a high-volume orthopedic walk-in clinic, where patient intake can become a bottleneck, particularly when patients have an existing relationship with a specialist.",
-      "I wanted the briefing to surface the reason for the visit and relevant patient history, including prior encounters, so staff could identify information requiring clinical review without replacing clinical judgment.",
-      "I directed development with Claude Code and reviewed the application against my firsthand clinical experience. During manual production testing, I identified unreliable patient switching, requested remediation, and verified that displayed records matched the selected patients during regression testing.",
+      "I set the product direction and requirements, including what the front desk may ask, what a medical assistant has to verify and what the app must never infer. I wanted staff to see the information that requires clinical review without replacing clinical judgment.",
+      "I directed development with Claude Code and reviewed the application against my firsthand clinical experience. During manual production testing, I identified unreliable patient switching, requested remediation, and verified the fix. I also tried the body map on my own phone before its final refinements, and I decide what is released.",
     ],
-    aiPart: "Built with Claude Code.",
+    aiPart:
+      "Claude Code wrote most of the code and tests, and separate AI review agents checked the work before release. The app itself uses no AI model. It writes the history from fixed sentences.",
     results: [
-      "Switching patients on the live app now takes about 0.3 seconds, down from about 1.7. That is a small sample from one computer.",
-      "Missing allergy data is never shown as “no known allergies”. A documented negative, an empty record and a failed request each read differently.",
-      "15 unit tests cover those allergy rules and failed requests, and 21 browser tests cover patient switching. All pass.",
-      "Two views disagreed about a patient’s most recent encounter. I traced it to different record sets and fixed it with shared logic.",
+      "On the released version, 881 unit tests and 278 browser tests pass. Another 149 browser tests pass against the live site.",
+      "All 24 synthetic charts pass the official HL7 FHIR R4 validator without errors. That checks their structure, not whether the cases are realistic.",
+      "In eight scripted phone walkthroughs, recording a visit took 8 to 23 presses. A script made them, so they say nothing about how long staff would take.",
+      "In five scripted comparisons, the body map took two to five more presses than the location buttons. It replaced typing in two of them.",
+      "AI review agents found 13 blocking problems in the body map. All were fixed, with tests, before release.",
+      "Missing allergy data is never shown as “no known allergies”, and allergy records that conflict are shown as a conflict.",
     ],
     limits: [
-      "It is not a medical device, does not support clinical decisions and has never been used with real patients.",
-      "The encounter count in the briefing can differ from the count on the summary card.",
+      "It is not a medical device, does not support clinical decisions and has never been used with real patients. It is a personal project and does not represent any employer.",
+      "No clinician has reviewed the synthetic cases, the body map or the wording, and no clinic staff other than me have tried it. It has shown no time savings or clinical benefit.",
+      "It does not read medication lists or reconcile medications. Allergies are displayed for staff to verify, not reconciled.",
+      "The front desk and medical assistant roles are a demonstration without sign-in, and both have to use the same browser tab.",
+    ],
+    headings: { architecture: "Implementation", results: "Evaluation" },
+    futureResearch: [
+      "Natural-language capture is an unreleased experiment based on word rules. On four sets of 48 invented texts it had not seen, it made a critical error, such as a wrong side, in 9 to 19 texts per set. Any next version has to ask for human confirmation first.",
+      "Accessibility needs testing with screen readers, enlarged text and voice control. Automated checks alone do not cover these.",
+      "Voice-assisted documentation is only a proposal. None of it is built.",
     ],
     links: [
-      { label: "Demo", href: "https://ortho-intake.vercel.app/" },
+      { label: "Demo", href: "https://ortho-intake.vercel.app/simulation" },
       { label: "Source", href: "https://github.com/andrewbalacy/ortho-intake" },
     ],
   },

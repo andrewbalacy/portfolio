@@ -82,10 +82,15 @@ export default function ProjectDetail({ item, titleId }: ProjectDetailProps) {
         <Row label="Problem">
           <p>{item.problem}</p>
         </Row>
+        {item.motivation && (
+          <Row label="Motivation">
+            <p>{item.motivation}</p>
+          </Row>
+        )}
         <Row label="Approach">
           <p>{item.approach}</p>
         </Row>
-        <Row label="Architecture">
+        <Row label={item.headings?.architecture ?? "Architecture"}>
           <p>{item.architecture}</p>
           <p>Built with {item.stack.join(", ")}.</p>
           {item.flow && <ProjectFlow {...item.flow} />}
@@ -98,12 +103,17 @@ export default function ProjectDetail({ item, titleId }: ProjectDetailProps) {
         <Row label="AI’s part">
           <p>{item.aiPart}</p>
         </Row>
-        <Row label="Results">
+        <Row label={item.headings?.results ?? "Results"}>
           <Facts items={item.results} />
         </Row>
         <Row label="Limits">
           <Facts items={item.limits} />
         </Row>
+        {item.futureResearch && (
+          <Row label="Future research">
+            <Facts items={item.futureResearch} />
+          </Row>
+        )}
       </dl>
     </article>
   );

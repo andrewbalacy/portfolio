@@ -39,8 +39,9 @@ function projectSection(item: WorkItem) {
       ...item.links.map(({ label, href }) => link(label, href)),
     ]),
     `#### Problem\n\n${item.problem}`,
+    item.motivation && `#### Motivation\n\n${item.motivation}`,
     `#### Approach\n\n${item.approach}`,
-    `#### Architecture\n\n${item.architecture}`,
+    `#### ${item.headings?.architecture ?? "Architecture"}\n\n${item.architecture}`,
     `Built with ${item.stack.join(", ")}.`,
     flow &&
       `${flow.label}:\n\n${flow.steps
@@ -49,8 +50,10 @@ function projectSection(item: WorkItem) {
     code && `${code.label}:\n\n\`\`\`python\n${code.source}\n\`\`\``,
     `#### My part\n\n${item.myPart.join("\n\n")}`,
     `#### AI’s part\n\n${item.aiPart}`,
-    `#### Results\n\n${list(item.results)}`,
+    `#### ${item.headings?.results ?? "Results"}\n\n${list(item.results)}`,
     `#### Limits\n\n${list(item.limits)}`,
+    item.futureResearch &&
+      `#### Future research\n\n${list(item.futureResearch)}`,
     item.screenshots.length > 0 &&
       `#### Screenshots\n\n${list(
         item.screenshots.map(({ alt, src }) => link(alt, src)),
