@@ -120,7 +120,7 @@ export const WORK: WorkItem[] = [
     tagline: "Orthopedic intake workflow prototype",
     stage: "Prototype",
     summary:
-      "An interactive prototype that follows an orthopedic visit from the front desk to rooming, with 24 synthetic patients. It is a personal educational project and is not used in any clinic.",
+      "An interactive app that follows an orthopedic visit from the front desk to rooming, with 24 synthetic patients. It is a personal educational prototype, not intended for clinical use.",
     screenshots: [
       {
         src: "/projects/orthointake/front-desk.webp",
@@ -160,13 +160,13 @@ export const WORK: WorkItem[] = [
     approach:
       "The workflow came first. The front desk records five plain-language answers, and a medical assistant verifies or corrects them before they count. A question nobody asked stays “not asked” and is never written as a denial.",
     architecture:
-      "Next.js server components read Patient, Encounter, Condition and AllergyIntolerance records in FHIR R4 format, from the public SMART Health IT sandbox or from 24 synthetic charts stored with the code. The two sources never mix. Body regions, questions and wording are data, so the tap, typed and body map inputs share one visit record. Today’s answers stay in the browser tab.",
+      "Next.js server components read Patient, Encounter, Condition and AllergyIntolerance records in FHIR R4 format, from the public SMART Health IT sandbox or from 24 synthetic charts stored with the code. The two sources never mix. Body regions, questions and wording are data, so taps, typed shorthand and the body map share one visit record. Shorthand is matched against a fixed word list, and anything it can’t read with certainty stays as a note. Today’s answers stay in the browser tab.",
     flow: {
       label: "How a simulated visit moves through the app",
       steps: [
         { name: "Front desk pre-intake", detail: "Where, what happened, when, and prior care" },
         { name: "Verification", detail: "A medical assistant confirms, corrects or discards it" },
-        { name: "Structured rooming", detail: "One or more complaints, by tapping or typing" },
+        { name: "Structured rooming", detail: "One or more complaints, by tapping or typed shorthand" },
         { name: "Body map", detail: "Optional, for the knee, shoulder, low back, hand and wrist" },
         { name: "Chart check", detail: "Denied history is compared with the chart and asked again if they differ" },
         { name: "HPI preview", detail: "Fixed sentences from the answers, open to editing" },
@@ -175,11 +175,11 @@ export const WORK: WorkItem[] = [
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "FHIR R4"],
     myPart: [
       "I defined OrthoIntake’s workflow based on my experience working in a high-volume orthopedic walk-in clinic, where patient intake can become a bottleneck, particularly when patients have an existing relationship with a specialist.",
-      "I set the product direction and requirements, including what the front desk may ask, what a medical assistant has to verify and what the app must never infer. I wanted staff to see the information that requires clinical review without replacing clinical judgment.",
-      "I directed development with Claude Code and reviewed the application against my firsthand clinical experience. During manual production testing, I identified unreliable patient switching, requested remediation, and verified the fix. I also tried the body map on my own phone before its final refinements, and I decide what is released.",
+      "I translated firsthand clinical workflows into product requirements, including role-specific intake questions, information verification, structured symptom capture and rules governing what the application must never infer. My focus was making relevant information easier to capture and review without replacing clinical judgment.",
+      "I directed AI-assisted development with Claude Code, evaluated the application against my clinical experience, identified workflow and usability issues, and established acceptance criteria for remediation, regression testing and release. I also tested the body map on my own phone and directed its subsequent refinements.",
     ],
     aiPart:
-      "Claude Code wrote most of the code and tests, and separate AI review agents checked the work before release. The app itself uses no AI model. It writes the history from fixed sentences.",
+      "Claude Code wrote most of the code and tests, and separate AI review agents checked the work before release. The released app itself uses no AI model. It follows fixed rules, and writes the history from fixed sentences.",
     results: [
       "On the released version, 881 unit tests and 278 browser tests pass. Another 149 browser tests pass against the live site.",
       "All 24 synthetic charts pass the official HL7 FHIR R4 validator without errors. That checks their structure, not whether the cases are realistic.",
@@ -189,14 +189,14 @@ export const WORK: WorkItem[] = [
       "Missing allergy data is never shown as “no known allergies”, and allergy records that conflict are shown as a conflict.",
     ],
     limits: [
-      "It is not a medical device, does not support clinical decisions and has never been used with real patients. It is a personal project and does not represent any employer.",
-      "No clinician has reviewed the synthetic cases, the body map or the wording, and no clinic staff other than me have tried it. It has shown no time savings or clinical benefit.",
-      "It does not read medication lists or reconcile medications. Allergies are displayed for staff to verify, not reconciled.",
+      "It is a personal educational prototype, not intended for clinical use or clinical decisions. It has never been used with real patients and does not represent any employer.",
+      "No clinician has reviewed the synthetic cases, the body map or the wording, and no clinic staff other than me have tried it. Clinical time savings and patient outcomes have not been evaluated.",
+      "It does not read medication lists or reconcile medications. It identifies allergy records that conflict and leaves staff to verify them. It does not reconcile them.",
       "The front desk and medical assistant roles are a demonstration without sign-in, and both have to use the same browser tab.",
     ],
     headings: { architecture: "Implementation", results: "Evaluation" },
     futureResearch: [
-      "Natural-language capture is an unreleased experiment based on word rules. On four sets of 48 invented texts it had not seen, it made a critical error, such as a wrong side, in 9 to 19 texts per set. Any next version has to ask for human confirmation first.",
+      "Natural-language capture, which reads full sentences, is an unreleased experiment based on word rules. It is separate from the released shorthand. On four sets of 48 invented texts it had not seen, it made a critical error, such as a wrong side, in 9 to 19 texts per set. Any next version has to ask for human confirmation first.",
       "Accessibility needs testing with screen readers, enlarged text and voice control. Automated checks alone do not cover these.",
       "Voice-assisted documentation is only a proposal. None of it is built.",
     ],
