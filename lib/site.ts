@@ -7,7 +7,7 @@ export const LINKEDIN_HREF = "https://www.linkedin.com/in/andrewbalacy/";
 export const PRINTR_LABS_HREF = "https://printrlabs.io";
 
 export const INTRO =
-  "I’m a medical assistant and graduate student in health informatics. I enjoy building software, exploring applied AI, and solving problems I’ve encountered firsthand.";
+  "I’m a medical assistant and graduate student in health informatics. I enjoy exploring applied AI and building software for problems I’ve encountered firsthand, with a focus on clinical workflows, healthcare interoperability and data that people can verify.";
 
 export const LOCATION = "Chicago, USA";
 
